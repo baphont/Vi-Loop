@@ -1,0 +1,5 @@
+Pillow>=10.0.0
+opencv-python>=4.8.0
+moviepy>=1.0.3
+pygame>=2.5.0
+PySide6>=6.5.0
