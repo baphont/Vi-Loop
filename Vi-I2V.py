@@ -3,7 +3,7 @@ import os
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QLabel, QFrame,
     QHBoxLayout, QVBoxLayout, QListWidget, QListWidgetItem,
-    QPushButton, QFileDialog, QSpinBox, QMessageBox, QProgressBar, QStyle
+    QPushButton, QFileDialog, QSpinBox, QMessageBox, QProgressBar, QStyle, QComboBox
 )
 from PySide6.QtGui import QFont, QIcon
 from PySide6.QtCore import Qt, Signal, QObject
@@ -167,6 +167,36 @@ class SimpleVideoCreator(QMainWindow):
         settings_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
         settings_layout.addWidget(settings_title)
         
+        # 影片比例
+        ratio_layout = QHBoxLayout()
+        ratio_layout.addWidget(QLabel("影片比例:"))
+        self.ratio_combo = QComboBox()
+        self.ratio_combo.addItems([
+            "16:9 (YouTube標準)",
+            "9:16 (Shorts/Reels)", 
+            "1:1 (方形)",
+            "4:3 (傳統)",
+            "21:9 (電影)",
+            "原始比例"
+        ])
+        self.ratio_combo.setCurrentText("16:9 (YouTube標準)")
+        ratio_layout.addWidget(self.ratio_combo)
+        ratio_layout.addStretch()
+        settings_layout.addLayout(ratio_layout)
+        
+        # 畫面適配
+        fit_layout = QHBoxLayout()
+        fit_layout.addWidget(QLabel("畫面適配:"))
+        self.fit_combo = QComboBox()
+        self.fit_combo.addItems([
+            "黑邊鋪滿 (不裁切)",
+            "滿版裁切 (無黑邊)"
+        ])
+        self.fit_combo.setCurrentText("黑邊鋪滿 (不裁切)")
+        fit_layout.addWidget(self.fit_combo)
+        fit_layout.addStretch()
+        settings_layout.addLayout(fit_layout)
+        
         # 每張圖片時長
         duration_layout = QHBoxLayout()
         duration_layout.addWidget(QLabel("每張圖片時長:"))
@@ -219,6 +249,57 @@ class SimpleVideoCreator(QMainWindow):
         
         layout.addStretch()
     
+    def adjust_image_aspect_ratio(self, image_path, target_size, fit_mode="contain"):
+        """固定輸出 target_size。
+
+        fit_mode:
+            - contain: 等比縮放放進畫布，黑邊補滿(不裁切)
+            - cover: 等比縮放撐滿畫布，超出部分置中裁切(無黑邊)
+        """
+        try:
+            target_width, target_height = target_size
+
+            img = Image.open(image_path)
+            if img.mode == 'P':
+                img = img.convert('RGBA')
+
+            src_width, src_height = img.size
+            if src_width <= 0 or src_height <= 0:
+                return None
+
+            if fit_mode == "cover":
+                scale = max(target_width / src_width, target_height / src_height)
+            else:
+                scale = min(target_width / src_width, target_height / src_height)
+
+            new_width = max(1, int(round(src_width * scale)))
+            new_height = max(1, int(round(src_height * scale)))
+            resized = img.resize((new_width, new_height), Image.Resampling.LANCZOS)
+
+            if fit_mode == "cover":
+                left = max(0, (new_width - target_width) // 2)
+                top = max(0, (new_height - target_height) // 2)
+                right = left + target_width
+                bottom = top + target_height
+                cropped = resized.crop((left, top, right, bottom))
+                if cropped.mode == 'RGBA':
+                    canvas = Image.new('RGB', (target_width, target_height), (0, 0, 0))
+                    canvas.paste(cropped, (0, 0), cropped.split()[-1])
+                    return canvas
+                return cropped.convert('RGB')
+
+            canvas = Image.new('RGB', (target_width, target_height), (0, 0, 0))
+            x = (target_width - new_width) // 2
+            y = (target_height - new_height) // 2
+            if resized.mode == 'RGBA':
+                canvas.paste(resized, (x, y), resized.split()[-1])
+            else:
+                canvas.paste(resized.convert('RGB'), (x, y))
+            return canvas
+        except Exception as e:
+            print(f"調整比例失敗 {os.path.basename(image_path)}: {e}")
+            return None
+
     def add_images(self):
         files, _ = QFileDialog.getOpenFileNames(
             self, "選擇圖片檔案", "", 
@@ -310,6 +391,24 @@ class SimpleVideoCreator(QMainWindow):
             per_image_duration = self.duration_spinbox.value()
             total_duration = self.total_duration_spinbox.value()
             
+            # 獲取選擇的比例
+            ratio_text = self.ratio_combo.currentText()
+            if "16:9" in ratio_text:
+                target_ratio = (1920, 1080)  # YouTube標準
+            elif "9:16" in ratio_text:
+                target_ratio = (1080, 1920)  # Shorts/Reels
+            elif "1:1" in ratio_text:
+                target_ratio = (1080, 1080)  # 方形
+            elif "4:3" in ratio_text:
+                target_ratio = (1440, 1080)  # 傳統
+            elif "21:9" in ratio_text:
+                target_ratio = (2560, 1080)  # 電影
+            else:
+                target_ratio = None  # 原始比例
+
+            fit_text = self.fit_combo.currentText()
+            fit_mode = "cover" if "滿版裁切" in fit_text else "contain"
+            
             if not self.image_files:
                 raise Exception("沒有圖片檔案")
             
@@ -320,6 +419,9 @@ class SimpleVideoCreator(QMainWindow):
             
             print(f"每張圖片時長: {per_image_duration}秒")
             print(f"總時長: {total_duration}秒")
+            print(f"影片比例: {ratio_text}")
+            print(f"目標尺寸: {target_ratio}")
+            print(f"畫面適配: {fit_text}")
             print(f"一個循環: {one_cycle_duration}秒")
             print(f"需要循環: {cycles_needed}次")
             print(f"剩餘時間: {remaining_time}秒")
@@ -337,21 +439,42 @@ class SimpleVideoCreator(QMainWindow):
                         frame_path = os.path.join(temp_dir, f"frame_{frame_count:06d}.jpg")
                         
                         try:
-                            if image_path.lower().endswith('.png'):
-                                # PNG轉JPG
-                                img = Image.open(image_path)
-                                if img.mode in ('RGBA', 'LA', 'P'):
-                                    background = Image.new('RGB', img.size, (255, 255, 255))
-                                    if img.mode == 'P':
-                                        img = img.convert('RGBA')
-                                    background.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
-                                    img = background
+                            # 處理圖片
+                            if target_ratio:
+                                # 調整比例
+                                img = self.adjust_image_aspect_ratio(image_path, target_ratio, fit_mode=fit_mode)
+                                if img:
+                                    img.save(frame_path, 'JPEG', quality=95)
                                 else:
-                                    img = img.convert('RGB')
-                                img.save(frame_path, 'JPEG', quality=95)
+                                    # 如果調整失敗，使用原始方法
+                                    if image_path.lower().endswith('.png'):
+                                        img = Image.open(image_path)
+                                        if img.mode in ('RGBA', 'LA', 'P'):
+                                            background = Image.new('RGB', img.size, (255, 255, 255))
+                                            if img.mode == 'P':
+                                                img = img.convert('RGBA')
+                                            background.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
+                                            img = background
+                                        else:
+                                            img = img.convert('RGB')
+                                        img.save(frame_path, 'JPEG', quality=95)
+                                    else:
+                                        shutil.copy2(image_path, frame_path)
                             else:
-                                # 直接複製JPG
-                                shutil.copy2(image_path, frame_path)
+                                # 原始比例處理
+                                if image_path.lower().endswith('.png'):
+                                    img = Image.open(image_path)
+                                    if img.mode in ('RGBA', 'LA', 'P'):
+                                        background = Image.new('RGB', img.size, (255, 255, 255))
+                                        if img.mode == 'P':
+                                            img = img.convert('RGBA')
+                                        background.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
+                                        img = background
+                                    else:
+                                        img = img.convert('RGB')
+                                    img.save(frame_path, 'JPEG', quality=95)
+                                else:
+                                    shutil.copy2(image_path, frame_path)
                             
                             frame_count += 1
                             
@@ -367,19 +490,42 @@ class SimpleVideoCreator(QMainWindow):
                         frame_path = os.path.join(temp_dir, f"frame_{frame_count:06d}.jpg")
                         
                         try:
-                            if image_path.lower().endswith('.png'):
-                                img = Image.open(image_path)
-                                if img.mode in ('RGBA', 'LA', 'P'):
-                                    background = Image.new('RGB', img.size, (255, 255, 255))
-                                    if img.mode == 'P':
-                                        img = img.convert('RGBA')
-                                    background.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
-                                    img = background
+                            # 處理圖片
+                            if target_ratio:
+                                # 調整比例
+                                img = self.adjust_image_aspect_ratio(image_path, target_ratio, fit_mode=fit_mode)
+                                if img:
+                                    img.save(frame_path, 'JPEG', quality=95)
                                 else:
-                                    img = img.convert('RGB')
-                                img.save(frame_path, 'JPEG', quality=95)
+                                    # 如果調整失敗，使用原始方法
+                                    if image_path.lower().endswith('.png'):
+                                        img = Image.open(image_path)
+                                        if img.mode in ('RGBA', 'LA', 'P'):
+                                            background = Image.new('RGB', img.size, (255, 255, 255))
+                                            if img.mode == 'P':
+                                                img = img.convert('RGBA')
+                                            background.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
+                                            img = background
+                                        else:
+                                            img = img.convert('RGB')
+                                        img.save(frame_path, 'JPEG', quality=95)
+                                    else:
+                                        shutil.copy2(image_path, frame_path)
                             else:
-                                shutil.copy2(image_path, frame_path)
+                                # 原始比例處理
+                                if image_path.lower().endswith('.png'):
+                                    img = Image.open(image_path)
+                                    if img.mode in ('RGBA', 'LA', 'P'):
+                                        background = Image.new('RGB', img.size, (255, 255, 255))
+                                        if img.mode == 'P':
+                                            img = img.convert('RGBA')
+                                        background.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
+                                        img = background
+                                    else:
+                                        img = img.convert('RGB')
+                                    img.save(frame_path, 'JPEG', quality=95)
+                                else:
+                                    shutil.copy2(image_path, frame_path)
                             
                             frame_count += 1
                             
