@@ -1,4 +1,4 @@
-VI-LOOP
+VI-iLOOP
 [Vi-iLoop.exe 下載](https://drive.google.com/open?id=1Dp6L63pwxlJWfjUaYWqo7yO32Jsz2KUL&usp=drive_fs)
 
 VI-LOOP
