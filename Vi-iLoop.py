@@ -24,7 +24,7 @@ class SimpleVideoCreator(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setFixedSize(900, 700)
-        self.setWindowTitle("Vi-I2V 1.0")
+        self.setWindowTitle("Vi-iLoop 1.0")
         self.setWindowIcon(QApplication.style().standardIcon(QStyle.StandardPixmap.SP_MediaPlay))
         self.image_files = []
         self.signals = WorkerSignals()
