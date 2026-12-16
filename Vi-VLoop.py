@@ -71,7 +71,9 @@ class ViVLoop(QMainWindow):
         super().__init__()
         self.setFixedSize(900, 520)
         self.setWindowTitle("Vi-Loop 1.0")
-        self.setWindowIcon(QApplication.style().standardIcon(QStyle.StandardPixmap.SP_MediaPlay))
+        from pathlib import Path
+        from PySide6.QtGui import QIcon as BrandIcon
+        self.setWindowIcon(BrandIcon(str(Path(__file__).resolve().parent / "docs" / "jc-display.png")))
 
         self.signals = WorkerSignals()
         self.signals.finished.connect(self.on_finished)
@@ -120,7 +122,7 @@ class ViVLoop(QMainWindow):
         url = QLabel()
         url.setTextFormat(Qt.TextFormat.RichText)
         url.setOpenExternalLinks(True)
-        url.setText('<a href="https://linktr.ee/tori.kira" style="color: #4CAF50; text-decoration: none; font-weight:bold;">https://linktr.ee/tori.kira</a>')
+        url.setText('<a href="https://link.jc-factory.net/" style="color: #4CAF50; text-decoration: none; font-weight:bold;">https://link.jc-factory.net/</a>')
         url.setAlignment(Qt.AlignmentFlag.AlignRight)
         url_layout.addWidget(url)
         layout.addLayout(url_layout)

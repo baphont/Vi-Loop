@@ -25,7 +25,9 @@ class SimpleVideoCreator(QMainWindow):
         super().__init__()
         self.setFixedSize(900, 700)
         self.setWindowTitle("Vi-iLoop 1.0")
-        self.setWindowIcon(QApplication.style().standardIcon(QStyle.StandardPixmap.SP_MediaPlay))
+        from pathlib import Path
+        from PySide6.QtGui import QIcon as BrandIcon
+        self.setWindowIcon(BrandIcon(str(Path(__file__).resolve().parent / "docs" / "jc-display.png")))
         self.image_files = []
         self.signals = WorkerSignals()
         
@@ -97,7 +99,7 @@ class SimpleVideoCreator(QMainWindow):
         url_label = QLabel()
         url_label.setTextFormat(Qt.TextFormat.RichText)
         url_label.setOpenExternalLinks(True)
-        url_label.setText('<a href="https://linktr.ee/tori.kira" style="color: #4CAF50; text-decoration: none; font-weight:bold;">https://linktr.ee/tori.kira</a>')
+        url_label.setText('<a href="https://link.jc-factory.net/" style="color: #4CAF50; text-decoration: none; font-weight:bold;">https://link.jc-factory.net/</a>')
         url_label.setAlignment(Qt.AlignmentFlag.AlignRight)
         url_layout.addWidget(url_label)
         

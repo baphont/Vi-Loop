@@ -59,4 +59,4 @@ python -m pip install "PySide6>=6.5.0" "Pillow>=10.0.0" "imageio-ffmpeg>=0.4.7"
 
 ---
 
-[**Tori Kira** · 作者與其他工具 ↗](https://linktr.ee/tori.kira)
+[**Tori Kira** · 作者與其他工具 ↗](https://link.jc-factory.net/)
