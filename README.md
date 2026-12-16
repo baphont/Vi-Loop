@@ -4,12 +4,23 @@
 
 一組照片要輪播一分鐘，或想讓一支短片配合整段音樂的長度？先選手上的素材，再填入想要的總片長。
 
-| 手上的素材 | Windows 下載 | 補滿時間的方式 |
-| --- | --- | --- |
-| 一張或多張圖片 | **[Vi-iLoop.exe ↗](https://drive.google.com/open?id=1Dp6L63pwxlJWfjUaYWqo7yO32Jsz2KUL&usp=drive_fs)** | 設定每張停留幾秒，依序循環。 |
-| 一支影片 | **[Vi-Loop.exe ↗](https://drive.google.com/open?id=1DdGbirU-BIcKoTGOosEPJNw5quWMFGfw&usp=drive_fs)** | 保留完整片段，重複播放並微調倍速。 |
+**[下載 Vi-Loop 1.1 原始碼](https://github.com/baphont/Vi-Loop/archive/refs/heads/main.zip)**　·　[作者與其他工具](https://link.jc-factory.net/)
 
-兩個 EXE 都放在 Google Drive，目前需要存取權。也可以使用 Python 執行。
+| 手上的素材 | 啟動程式 | 補滿時間的方式 |
+| --- | --- | --- |
+| 一張或多張圖片 | Vi-iLoop.py | 依序輪播，最後一張只播放剩下的秒數。 |
+| 一支影片 | Vi-VLoop.py | 選擇原速播完整圈，或微調倍速貼近目標。 |
+
+## 快速開始
+
+解壓後在專案資料夾開啟 Windows PowerShell。使用 Python 3.11 建立獨立環境，只需設定一次。
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+~~~
+
+要輪播圖片，請執行 `.\.venv\Scripts\python.exe Vi-iLoop.py`。要循環影片，請執行 `.\.venv\Scripts\python.exe Vi-VLoop.py`。
 
 ## Vi-iLoop ｜ 圖片轉影片
 
@@ -25,37 +36,25 @@
 | 讓畫面填滿螢幕 | 選「滿版裁切」，置中裁掉超出畫面的部分。 |
 
 > [!TIP]
-> 若要精確控制片長，建議讓總秒數能被單張秒數整除。現有 Python 版會以完整的單張停留時間計算張數。
+> 每張 5 秒、總長 12 秒，前三張會依序播放 5、5、2 秒。即使只要 2 秒，也能輸出第一張。影片採用 24 fps。
 
 ## Vi-Loop ｜ 影片循環補滿總時長
 
 選一支影片、輸入目標秒數，按「輸出 Loop 影片」。程式會計算需要循環幾次，再微調播放速度，**不裁掉原片的開頭或結尾**。
 
-例如 12 秒的片段要播滿一分鐘，重複 5 次即可。若目標長度無法整除，程式會調整倍速，讓總片長盡量接近設定值。依原版使用說明，實際誤差可能有幾秒到十幾秒。
+例如原片 3 秒、目標 5 秒，選「貼近指定片長」會播兩圈、速度調至 1.2 倍。選「原速完整循環」則維持原速，輸出兩圈共 6 秒。製作音樂背景時請先確認想保留的是節奏還是片長。
 
-<details>
-<summary><strong>用 Python 執行 · 兩個工具的安裝與啟動</strong></summary>
+## 輸出與限制
 
-原專案建議 Python 3.8 以上。請在專案資料夾內使用獨立虛擬環境。
+- 原速且格式相容時優先直接複製 H.264 畫面。有聲影片重複播放時會將音軌對齊後重新編成 AAC，減少接點累積誤差。
+- 需要重新編碼時可選 CPU 或 NVIDIA。自動模式先實際試編，再決定是否使用 NVENC。可用 VI_FFMPEG 環境變數指定 FFmpeg 7.1 執行檔的完整路徑。
+- 輸出為 MP4。請使用新檔名，工具會保留已存在的檔案。
+- 建議使用短片與固定幀率素材。只處理第一組影音軌。變動幀率、HDR、長片及多聲道尚未完整測試。
+- 測試使用合成素材，執行下列指令即可驗證輸出幀數與覆寫保護。
 
-```bash
-python -m pip install -r requirements.txt
-```
-
-| 工具 | 啟動指令 |
-| --- | --- |
-| Vi-iLoop 圖片轉影片 | `python Vi-iLoop.py` |
-| Vi-Loop 影片循環 | `python Vi-VLoop.py` |
-
-若需手動安裝套件，請執行下列指令。
-
-```bash
-python -m pip install "PySide6>=6.5.0" "Pillow>=10.0.0" "imageio-ffmpeg>=0.4.7"
-```
-
-</details>
-
-兩個工具都以 H.264 編碼輸出 MP4。若遇到 FFmpeg 錯誤，請檢查編碼器是否可用。Windows 開啟 EXE 時可能顯示安全提示，請先確認來源。
+~~~powershell
+.\.venv\Scripts\python.exe test_loop.py
+~~~
 
 ---
 

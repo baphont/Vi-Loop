@@ -4,3 +4,9 @@ Vi-I2V.spec
 *.spec
 version_info_vi_iloop.txt
 version_info_vi_loop.txt
+.venv/
+__pycache__/
+*.py[cod]
+.env
+*.mp4
+/dist/

@@ -2,10 +2,10 @@ import sys
 import os
 import re
 import threading
-import subprocess
-import tempfile
 
-import imageio_ffmpeg
+from vi_runtime import options, mp4_output, transcode, process, encode
+from pathlib import Path
+from PySide6.QtWidgets import QComboBox
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QLabel, QFrame,
     QHBoxLayout, QVBoxLayout,
@@ -31,19 +31,70 @@ def _parse_duration_from_ffmpeg_output(text: str) -> float | None:
     return h * 3600 + mi * 60 + s
 
 
-def get_video_info(ffmpeg_path: str, video_path: str) -> tuple[float | None, bool]:
-    """Return (duration_seconds, has_audio). Duration may be None if parse fails."""
-    p = subprocess.run(
-        [ffmpeg_path, "-hide_banner", "-i", video_path],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="ignore",
-    )
-    out = (p.stdout or "") + "\n" + (p.stderr or "")
-    dur = _parse_duration_from_ffmpeg_output(out)
-    has_audio = "Audio:" in out
-    return dur, has_audio
+def get_video_info(path):
+    result=process(['-i',path])
+    text=result.stderr
+    dur=_parse_duration_from_ffmpeg_output(text)
+    if not dur or 'Video:' not in text or dur<=0:
+        raise ValueError('無法辨識影片或片長')
+    has_audio='Audio:' in text
+    compatible='Video: h264' in text and ('Audio: aac' in text or not has_audio)
+    match=re.search(r'Video:[^\n]*?([0-9.]+) fps',text)
+    fps=float(match.group(1)) if match else 0.
+    if fps<=0:
+        raise ValueError('無法讀取影片幀率')
+    standard={23.98:24000/1001,29.97:30000/1001,59.94:60000/1001}
+    fps=standard.get(fps,fps)
+    # Remove hundredth-second container rounding for standard short CFR clips.
+    aligned=round(dur*fps)/fps
+    if aligned>0 and abs(aligned-dur)<.006:
+        dur=aligned
+    return dur,has_audio,compatible,fps
+
+
+def plan(duration, target, native=False):
+    if duration <= 0: raise ValueError('無效片長')
+    if target<=0: raise ValueError('請指定正秒數')
+    count=max(1,round(target/duration))
+    speed=1 if native or abs(duration*count-target)<1e-5 else count*duration/target
+    return count, speed, count*duration/speed
+
+
+def render(source, output, target, native=False, mode=0):
+    duration,audio,compatible,fps = get_video_info(source)
+    count,speed,_=plan(duration,target,native)
+    # Mapping video separately avoids accumulating AAC priming samples at each join.
+    args=['-stream_loop',str(count-1),'-i',source]
+    audio_args=[]
+    if audio and count>1:
+        samples=round(duration*48000)
+        args+=['-i',source,'-map','0:v:0','-map','1:a:0']
+        filters=(f'aresample=48000,apad=whole_len={samples},atrim=end_sample={samples},'
+                 f'aloop=loop={count-1}:size={samples},asetpts=N/SR/TB')
+        if speed!=1: filters+=','+build_atempo_chain(speed)
+        length=round(count*samples/speed)
+        filters+=f',apad=whole_len={length},atrim=end_sample={length}'
+        audio_args=['-af',filters,'-c:a','aac','-b:a','192k']
+    else:
+        args+=['-map','0:v:0','-map','0:a:0?']
+        if audio:
+            audio_args=['-af',build_atempo_chain(speed),'-c:a','aac','-b:a','192k']
+    with mp4_output(output) as tmp:
+        if compatible and speed==1:
+            try:
+                if audio and count>1:
+                    encode(args+['-c:v','copy']+audio_args,tmp)
+                    return '影像直拷 · 音軌重新對齊'
+                encode(args+['-c','copy'],tmp)
+                return '原速直拷 · 影音未重編'
+            except RuntimeError:
+                if tmp.exists():
+                    tmp.rename(tmp.with_suffix('.remux-failed'))
+        vf=f'settb=AVTB,setpts=(PTS-STARTPTS)/{speed:.10f},pad=ceil(iw/2)*2:ceil(ih/2)*2'
+        frames=max(1,round(count*duration*fps/speed))
+        vf+=f',fps={fps:.9f},tpad=stop_mode=clone:stop_duration=1,trim=end_frame={frames}'
+        args+=['-vf',vf,'-r',f'{fps:.9f}','-fps_mode','cfr']
+        return transcode(args+audio_args,tmp,mode)
 
 
 def build_atempo_chain(speed: float) -> str:
@@ -69,11 +120,8 @@ def build_atempo_chain(speed: float) -> str:
 class ViVLoop(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setFixedSize(900, 520)
-        self.setWindowTitle("Vi-Loop 1.0")
-        from pathlib import Path
-        from PySide6.QtGui import QIcon as BrandIcon
-        self.setWindowIcon(BrandIcon(str(Path(__file__).resolve().parent / "docs" / "jc-display.png")))
+        self.resize(900,600)
+        self.setWindowTitle("Vi-Loop 1.1 · 完整循環")
 
         self.signals = WorkerSignals()
         self.signals.finished.connect(self.on_finished)
@@ -84,6 +132,8 @@ class ViVLoop(QMainWindow):
 
         self.setup_ui()
         self.setup_dark_theme()
+        from vi_runtime import finish_window
+        finish_window(self,self.export_btn,'Vi-Loop　影片循環')
 
     def setup_dark_theme(self):
         self.setStyleSheet("""
@@ -122,7 +172,6 @@ class ViVLoop(QMainWindow):
         url = QLabel()
         url.setTextFormat(Qt.TextFormat.RichText)
         url.setOpenExternalLinks(True)
-        url.setText('<a href="https://link.jc-factory.net/" style="color: #4CAF50; text-decoration: none; font-weight:bold;">https://link.jc-factory.net/</a>')
         url.setAlignment(Qt.AlignmentFlag.AlignRight)
         url_layout.addWidget(url)
         layout.addLayout(url_layout)
@@ -165,6 +214,17 @@ class ViVLoop(QMainWindow):
         total_row.addStretch()
         s_l.addLayout(total_row)
 
+        self.strategy=QComboBox()
+        self.strategy.addItems(['貼近指定片長 · 微調倍速','原速完整循環 · 取最接近的整圈'])
+        self.encoder=options()
+        total_row.addWidget(self.strategy)
+        s_l.addWidget(self.encoder)
+        self.plan_label=QLabel('H.264 搭配 AAC 或無聲時，原速優先複製畫面。')
+        self.plan_label.setStyleSheet('color:#75D694; font-weight:600; padding:6px')
+        s_l.addWidget(self.plan_label)
+        self.source_info=None
+        self.strategy.currentIndexChanged.connect(self.update_plan)
+        self.total_spin.valueChanged.connect(self.update_plan)
         layout.addWidget(s_frame)
 
         # Progress
@@ -203,9 +263,37 @@ class ViVLoop(QMainWindow):
         )
         if not f:
             return
+        self.load_source(f)
+
+    def load_source(self,f):
+        try:
+            self.source_info=get_video_info(f)
+        except Exception as exc:
+            self.input_video=None
+            self.source_info=None
+            self.input_label.setText('尚未選擇影片')
+            self.status_label.setText(str(exc))
+            self.plan_label.setText('請重新選擇影片')
+            return
         self.input_video = os.path.abspath(f)
+        self.update_plan()
         self.input_label.setText(os.path.basename(self.input_video))
         self.status_label.setText("已選擇影片")
+
+    def update_plan(self):
+        if not self.source_info: return
+        duration,_,ok,_=self.source_info
+        count,speed,out=plan(duration,self.total_spin.value(),self.strategy.currentIndex()==1)
+        direct=ok and speed==1
+        self.encoder.setEnabled(not direct)
+        method=('畫面直拷 · 音軌對齊' if self.source_info[1] and count>1 else '優先直拷') if direct else '重新編碼'
+        self.plan_label.setText(f'原片 {duration:.2f} 秒   ×   {count} 圈    ｜    {speed:.4f} 倍速    ｜    預計 {out:.2f} 秒   ·   {method}')
+
+    def closeEvent(self,event):
+        if not self.export_btn.isEnabled():
+            event.ignore()
+        else:
+            event.accept()
 
     def export(self):
         if not self.input_video:
@@ -218,124 +306,18 @@ class ViVLoop(QMainWindow):
 
         self.progress.setVisible(True)
         self.export_btn.setEnabled(False)
-        threading.Thread(target=self._worker, args=(out,), daemon=True).start()
+        if not out.lower().endswith('.mp4'):out+='.mp4'
+        args=(self.input_video,out,self.total_spin.value(),self.strategy.currentIndex()==1,self.encoder.currentIndex())
+        self.status_label.setText('處理中…')
+        threading.Thread(target=self._worker,args=args,daemon=True).start()
 
-    def _worker(self, output_file: str):
+    def _worker(self,src,out,total,native,mode):
         try:
-            ffmpeg_path = imageio_ffmpeg.get_ffmpeg_exe()
-            if not ffmpeg_path:
-                raise Exception("找不到 FFmpeg")
-
-            target_total = int(self.total_spin.value())
-            if target_total <= 0:
-                raise Exception("總時長必須 > 0")
-
-            duration, has_audio = get_video_info(ffmpeg_path, self.input_video)
-            if not duration or duration <= 0:
-                raise Exception("無法讀取影片時長")
-
-            # Choose loop count close to target. Ensure at least 1.
-            loops = max(1, int(round(target_total / duration)))
-            # Avoid extreme speed by nudging loops if necessary.
-            # speed_factor = (loops*duration) / target_total
-            def speed_for(n: int) -> float:
-                return (n * duration) / target_total
-
-            best_loops = loops
-            best_err = abs((loops * duration) - target_total)
-            for cand in [loops - 2, loops - 1, loops, loops + 1, loops + 2]:
-                if cand < 1:
-                    continue
-                err = abs((cand * duration) - target_total)
-                if err < best_err:
-                    best_err = err
-                    best_loops = cand
-            loops = best_loops
-
-            speed = speed_for(loops)
-
-            self.signals.status.emit(
-                f"原片: {duration:.2f}s  目標: {target_total}s  loop: {loops} 次  倍速: {speed:.4f}x"
-            )
-
-            # Build concat list
-            with tempfile.TemporaryDirectory() as td:
-                list_path = os.path.join(td, "concat.txt")
-                # concat demuxer requires escaping single quotes; easiest: replace with '\''
-                safe_path = self.input_video.replace("'", "'\\''")
-                with open(list_path, "w", encoding="utf-8") as f:
-                    for _ in range(loops):
-                        f.write(f"file '{safe_path}'\n")
-
-                # setpts: output_pts = input_pts / speed
-                # atempo: same speed factor
-                vf = f"setpts=PTS/{speed:.6f},scale=ceil(iw/2)*2:ceil(ih/2)*2"
-
-                cmd = [
-                    ffmpeg_path,
-                    "-y",
-                    "-hide_banner",
-                    "-loglevel",
-                    "error",
-                    "-f",
-                    "concat",
-                    "-safe",
-                    "0",
-                    "-i",
-                    list_path,
-                ]
-
-                if has_audio:
-                    atempo = build_atempo_chain(speed)
-                    filter_complex = f"[0:v]{vf}[v];[0:a]{atempo}[a]"
-                    cmd += [
-                        "-filter_complex",
-                        filter_complex,
-                        "-map",
-                        "[v]",
-                        "-map",
-                        "[a]",
-                        "-c:v",
-                        "libx264",
-                        "-preset",
-                        "medium",
-                        "-crf",
-                        "23",
-                        "-pix_fmt",
-                        "yuv420p",
-                        "-c:a",
-                        "aac",
-                        "-b:a",
-                        "192k",
-                        "-movflags",
-                        "+faststart",
-                        output_file,
-                    ]
-                else:
-                    cmd += [
-                        "-vf",
-                        vf,
-                        "-c:v",
-                        "libx264",
-                        "-preset",
-                        "medium",
-                        "-crf",
-                        "23",
-                        "-pix_fmt",
-                        "yuv420p",
-                        "-movflags",
-                        "+faststart",
-                        output_file,
-                    ]
-
-                p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="ignore")
-                if p.returncode != 0:
-                    err = (p.stderr or p.stdout or "").strip()
-                    raise Exception(err or "ffmpeg 轉檔失敗")
-
-            self.signals.finished.emit(output_file)
-
+            engine=render(src,out,total,native,mode)
+            self.signals.status.emit(f'已完成 · {engine}')
+            self.signals.finished.emit(out)
         except Exception as e:
+            self.signals.status.emit('無法輸出')
             self.signals.error.emit(str(e))
 
     def on_finished(self, output_file: str):
@@ -355,5 +337,6 @@ class ViVLoop(QMainWindow):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     w = ViVLoop()
+    if len(sys.argv)>1: w.load_source(sys.argv[1])
     w.show()
     sys.exit(app.exec())
