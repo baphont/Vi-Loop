@@ -1,38 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 200" width="960" height="200" role="img" aria-label="Vi-Loop · 用圖片或影片循環補足片長">
 <title>Vi-Loop · 用圖片或影片循環補足片長</title>
 <defs><linearGradient id="bg" x2="100%" y2="25%"><stop stop-color="#101923"/><stop offset="1" stop-color="#1A3042"/></linearGradient><linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#84C9FF"/><stop offset="1" stop-color="#53788E"/></linearGradient></defs>
-<rect x="0" y="0" width="960" height="200" rx="18" fill="url(#bg)"/><g font-family="Arial, sans-serif"><g transform="translate(36 28) scale(0.08293461)" aria-label="JC Display 0.84"><defs>
-    <filter id="aura" color-interpolation-filters="sRGB" x="-15%" y="-15%" width="130%" height="130%">
-      <feGaussianBlur stdDeviation="9" result="wide"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="3.6" result="near"/>
-      <feMerge><feMergeNode in="wide"/><feMergeNode in="near"/></feMerge>
-    </filter>
-    <clipPath id="mask"><circle cx="800" cy="800" r="800"/></clipPath>
-  </defs>
-  <g>
-    <rect width="1254" height="1254" fill="#000"/>
-    <g fill="#00e4d1" filter="url(#aura)" opacity=".85">
-      <use xlink:href="#monogram"/>
-      <use xlink:href="#wordmark"/>
-    </g>
-    <g fill="#fcffff" fill-rule="evenodd">
-    <g id="monogram" aria-label="JC" transform="translate(68.5 118.4406) scale(0.78111888)">
-      <path transform="translate(0 0)" d="M0 0L666 0L666 1000L8 1000L8 648L173 648L173 826L494 826L494 173L117 173Z"/>
-      <path transform="translate(762 0)" d="M0 0L658 0L658 353L494 353L494 173L170 173L170 826L548 826L668 1000L0 1000Z"/>
-    </g>
-    <g id="wordmark" aria-label="JC.FACTORY" transform="translate(71 967.4897) scale(0.15302050)">
-      <path transform="translate(0 0)" d="M0 0L666 0L666 1000L8 1000L8 648L173 648L173 826L494 826L494 173L117 173Z"/>
-      <path transform="translate(778 0)" d="M0 0L658 0L658 353L494 353L494 173L170 173L170 826L548 826L668 1000L0 1000Z"/>
-      <path transform="translate(1575 0)" d="M200 800L200 1000L0 1000L0 800Z"/>
-      <path transform="translate(1913 0)" d="M170 589L170 1000L0 1000L0 173L0 0L170 0L632 0L632 173L170 173L170 419L526 419L356 589Z"/>
-      <path transform="translate(2649 0)" d="M0 173L0 0L170 0L510 0L680 0L680 173L680 1000L510 1000L510 585L510 440L365 585L170 585L170 1000L0 1000ZM170 415L510 415L510 173L170 173Z"/>
-      <path transform="translate(3433 0)" d="M0 0L658 0L658 353L494 353L494 173L170 173L170 826L548 826L668 1000L0 1000Z"/>
-      <path transform="translate(4187 0)" d="M0 0L702 0L702 87L616 173L436 173L436 1000L266 1000L266 173L0 173Z"/>
-      <path transform="translate(4975 0)" d="M0 827L0 0L563 0L680 173L680 1000L117 1000ZM510 827L510 173L170 173L170 827Z"/>
-      <path transform="translate(5763 0)" d="M317 640L170 640L170 1000L0 1000L0 640L0 0L170 0L667 0L667 640L516 640L720 1000L517 1000ZM170 620L320 470L497 470L497 173L170 173L170 470Z"/>
-      <path transform="translate(6557 0)" d="M0 0L191 0L355 398L519 0L710 0L440 596L440 1000L270 1000L270 596L336 463L199 463Z"/>
-    </g>
-    </g>
-  </g>
-</g><rect x="161" y="36" width="26" height="5" rx="2" fill="#84C9FF"/><text x="199" y="44" font-size="14" letter-spacing="2.5" font-weight="bold" fill="#84C9FF">TORI KIRA</text><text x="158" y="117" font-size="64" font-weight="bold" fill="#F5F9FF">Vi-Loop</text><text x="41" y="163" font-size="18" letter-spacing="2.4" font-weight="bold" fill="#84C9FF">IMAGE  /  VIDEO LOOP</text>
+<rect x="0" y="0" width="960" height="200" rx="18" fill="url(#bg)"/><g font-family="Arial, sans-serif"><svg x="36" y="19" width="171" height="30" viewBox="0 0 2232 384" aria-label="JC.WORK"><title>JC.WORK 焙茶反白橫標</title><g transform="translate(45 36) scale(3)"><path fill="#FFF3DC" fill-rule="evenodd" d="M0 73L25 63Q26 80 40 80Q52 80 52 63V28L21 30L7 7Q45 8 79 1V13Q90 0 113 0C139 0 156 14 160 36L134 43Q130 23 113 23C97 23 87 34 87 52C87 70 97 81 113 81Q131 81 135 61L161 68C156 92 139 104 112 104Q84 104 70 86Q61 104 37 104Q6 104 0 73Z"/><g transform="translate(213 52) scale(0.84)"><g transform="rotate(0)"><path fill="#FFA14E" fill-rule="evenodd" d="M-6 0L-8 -45L8 -50L6 0Z"/></g><g transform="rotate(45)"><path fill="#FFA14E" fill-rule="evenodd" d="M-6 0L-8 -45L8 -50L6 0Z"/></g><g transform="rotate(90)"><path fill="#FFA14E" fill-rule="evenodd" d="M-6 0L-8 -45L8 -50L6 0Z"/></g><g transform="rotate(135)"><path fill="#FFA14E" fill-rule="evenodd" d="M-6 0L-8 -45L8 -50L6 0Z"/></g><g transform="rotate(180)"><path fill="#FFA14E" fill-rule="evenodd" d="M-6 0L-8 -45L8 -50L6 0Z"/></g><g transform="rotate(225)"><path fill="#FFA14E" fill-rule="evenodd" d="M-6 0L-8 -45L8 -50L6 0Z"/></g><g transform="rotate(270)"><path fill="#FFA14E" fill-rule="evenodd" d="M-6 0L-8 -45L8 -50L6 0Z"/></g><g transform="rotate(315)"><path fill="#FFA14E" fill-rule="evenodd" d="M-6 0L-8 -45L8 -50L6 0Z"/></g></g><g transform="translate(260 0) scale(1)"><path fill="#FFF3DC" fill-rule="evenodd" d="M0 3H29L44 65L61 3H84L101 65L117 3H145L116 101H88L72 46L56 101H28Z"/></g><g transform="translate(403 0) scale(1)"><path fill="#FFF3DC" fill-rule="evenodd" d="M0 52C0 20 20 0 53 0S106 20 106 52S86 104 53 104S0 84 0 52ZM28 52C28 71 37 81 53 81S78 71 78 52S69 23 53 23S28 33 28 52Z"/></g><g transform="translate(516 0) scale(1)"><path fill="#FFF3DC" fill-rule="evenodd" d="M0 3H49Q90 3 90 37Q90 58 70 67L94 101H61L42 71H28V101H0ZM28 25V50H47Q62 50 62 37Q62 25 47 25Z"/></g><g transform="translate(616 0) scale(1)"><path fill="#FFF3DC" fill-rule="evenodd" d="M0 3H28V42L61 3H95L57 48L98 101H63L38 67L28 78V101H0Z"/></g></g></svg><text x="36" y="117" font-size="64" font-weight="bold" fill="#F5F9FF">Vi-Loop</text><text x="41" y="163" font-size="18" letter-spacing="2.4" font-weight="bold" fill="#84C9FF">IMAGE  /  VIDEO LOOP</text>
 <g transform="translate(444 54)"><rect x="0" y="0" width="82" height="64" rx="6" fill="url(#sky)"/><circle cx="18" cy="32" r="10" fill="#FFF0C4"/><path d="M0 50 L20 34 L42 49 L60 35 L82 50 V58 Q82 64 76 64 H6 Q0 64 0 58Z" fill="#344C64"/><path d="M0 47 L16 40 L38 53 L58 46 L82 38 V58 Q82 64 76 64 H6 Q0 64 0 58Z" fill="#132536"/></g><g transform="translate(539 54)"><rect x="0" y="0" width="82" height="64" rx="6" fill="url(#sky)"/><circle cx="38" cy="22" r="10" fill="#FFF0C4"/><path d="M0 50 L20 34 L42 49 L60 35 L82 50 V58 Q82 64 76 64 H6 Q0 64 0 58Z" fill="#344C64"/><path d="M0 47 L16 40 L38 53 L58 46 L82 38 V58 Q82 64 76 64 H6 Q0 64 0 58Z" fill="#132536"/></g><g transform="translate(634 54)"><rect x="0" y="0" width="82" height="64" rx="6" fill="url(#sky)"/><circle cx="58" cy="12" r="10" fill="#FFF0C4"/><path d="M0 50 L20 34 L42 49 L60 35 L82 50 V58 Q82 64 76 64 H6 Q0 64 0 58Z" fill="#344C64"/><path d="M0 47 L16 40 L38 53 L58 46 L82 38 V58 Q82 64 76 64 H6 Q0 64 0 58Z" fill="#132536"/></g><path d="M447 144 H675 Q708 144 708 131 M458 135 L447 144 L458 153" fill="none" stroke="#84C9FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M796 58 Q842 20 887 56 Q925 89 894 134 M891 115 L893 135 L913 131 M890 142 Q846 180 801 144 Q760 110 792 63 M773 67 L794 61 L796 81" fill="none" stroke="#84C9FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M830 77 L868 100 L830 123Z" fill="#84C9FF"/></g></svg>

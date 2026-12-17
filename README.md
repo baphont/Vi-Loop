@@ -1,4 +1,6 @@
-# Vi-Loop ｜ 圖片轉影片與影片循環
+# Vi-Loop｜JC.WORK
+
+圖片轉影片與影片循環
 
 ![Vi-Loop 圖片轉影片與影片循環](docs/vi-banner.svg)
 
