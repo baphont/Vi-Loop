@@ -17,6 +17,11 @@
 | 画像 1 枚以上 | `Vi-iLoop.py` | 順番に繰り返し、最後の画像だけ残り時間に合わせます。 |
 | 動画 1 本 | `Vi-VLoop.py` | 元の速度で最後まで繰り返すか、再生速度を調整します。 |
 
+> [!NOTE]
+> **EXE 版は初回の起動に少し時間がかかります。** 初回と更新後の最初の起動時に、必要なファイルを `%LOCALAPPDATA%\JC.WORK\Runtime` に展開します。次回からは展開済みのファイルをそのまま使うため、毎回展開する必要はありません。
+>
+> Windows x64 版は EXE ファイル 1 つで起動でき、Python や FreeCAD を別途インストールする必要はありません。ソースコードから実行する場合のみ、以下の手順で Python と依存パッケージを用意してください。
+
 ## ウィンドウの操作
 
 上部の余白をドラッグして移動、ダブルクリックで最大化・元のサイズに戻す、右クリックでメニューを表示できます。右上の × で閉じます。配色は左下で切り替えられます。
@@ -26,7 +31,7 @@
 | ![Vi-Loop dark](docs/ja-JP/preview-dark.png) | ![Vi-Loop light](docs/ja-JP/preview-light.png) |
 | ![Vi-iLoop dark](docs/ja-JP/vi-iloop-dark.png) | ![Vi-iLoop light](docs/ja-JP/vi-iloop-light.png) |
 
-## セットアップ
+## ソースコードから実行する
 
 ダウンロードしたファイルを展開し、プロジェクトフォルダーで Windows PowerShell を開きます。初回は Python 3.11 で仮想環境を作成します。
 
@@ -69,3 +74,10 @@ python -m venv .venv
 ~~~
 
 [Tori Kira · その他のツール](https://link.jc-factory.net/)
+
+Windows x64 で EXE を作成するには、上記の依存パッケージをインストールしてから実行します。
+
+```powershell
+python -m pip install "pyinstaller>=6,<7" Pillow
+python build.py
+```

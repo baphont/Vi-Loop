@@ -15,6 +15,11 @@ The app follows your system display language. It supports Traditional Chinese (T
 | One or more images | `Vi-iLoop.py` | Repeat the sequence, shortening the last slide if necessary. |
 | One video | `Vi-VLoop.py` | Repeat the entire clip at its original speed or adjust the speed to fit. |
 
+> [!NOTE]
+> **The EXE takes longer to start the first time.** On first launch and after each update, the app extracts the required components to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those local files without extracting them again.
+>
+> The single-file Windows x64 EXE runs without a separate installation of Python or FreeCAD. Only follow the Python and dependency setup instructions below if you run from source.
+
 ## Window controls
 
 Drag the empty space at the top to move the window. Double-click there to maximize or restore it, or right-click for the window menu. Use × to close the app and the buttons at the bottom left to change themes.
@@ -24,7 +29,7 @@ Drag the empty space at the top to move the window. Double-click there to maximi
 | ![Vi-Loop dark](docs/en-US/preview-dark.png) | ![Vi-Loop light](docs/en-US/preview-light.png) |
 | ![Vi-iLoop dark](docs/en-US/vi-iloop-dark.png) | ![Vi-iLoop light](docs/en-US/vi-iloop-light.png) |
 
-## Setup
+## Run from source
 
 Extract the project, open Windows PowerShell in the project folder, and use Python 3.11 to create a virtual environment. Run this once.
 
@@ -67,3 +72,10 @@ Run the synthetic tests to check frame counts and overwrite protection.
 ~~~
 
 [Tori Kira · More tools](https://link.jc-factory.net/)
+
+To build a Windows x64 EXE, install the dependencies above and run
+
+```powershell
+python -m pip install "pyinstaller>=6,<7" Pillow
+python build.py
+```

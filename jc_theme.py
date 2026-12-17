@@ -270,6 +270,12 @@ def install(window, key):
     if os.getenv("JC_UI_TEST")=="smoke":
         from PySide6.QtCore import QTimer
         from PySide6.QtWidgets import QApplication
+        def ready():
+            path=os.getenv('JC_UI_READY_FILE')
+            if path:
+                with open(path,'xb') as target:
+                    target.write(b'ready')
+        QTimer.singleShot(0,ready)
         def smoke():
             ok=bool(window.windowFlags() & Qt.FramelessWindowHint) and window.workClose.isVisible() and not brand.icon().isNull() and window.windowTitle().endswith("｜JC.WORK")
             for choice,mode in ((light,"light"),(dark,"dark")):
