@@ -1,3 +1,4 @@
+from jc_i18n import msg as ui_text, tr
 import sys
 import os
 from PySide6.QtWidgets import (
@@ -33,7 +34,7 @@ class SimpleVideoCreator(QMainWindow):
         self.setup_dark_theme()
         self.setup_signals()
         from vi_runtime import finish_window
-        finish_window(self,self.export_btn,'Vi-iLoop　圖片輪播')
+        finish_window(self,self.export_btn,ui_text('Vi-iLoop\u3000圖片輪播'))
         from jc_theme import install
         install(self,"Vi-iLoop")
 
@@ -74,13 +75,13 @@ class SimpleVideoCreator(QMainWindow):
         """完成處理"""
         self.progress_bar.setVisible(False)
         self.export_btn.setEnabled(True)
-        QMessageBox.information(self, "成功", "影片製作完成！")
+        QMessageBox.information(self, ui_text('成功'), ui_text('影片製作完成！'))
 
     def on_error(self, error_msg):
         """錯誤處理"""
         self.progress_bar.setVisible(False)
         self.export_btn.setEnabled(True)
-        QMessageBox.critical(self, "錯誤", f"影片製作失敗: {error_msg}")
+        QMessageBox.critical(self, ui_text('錯誤'), ui_text('影片製作失敗: {}').format(f'{error_msg}'))
 
     def on_status(self, status_msg):
         """狀態更新"""
@@ -113,7 +114,7 @@ class SimpleVideoCreator(QMainWindow):
         list_frame = QFrame()
         list_layout = QVBoxLayout(list_frame)
 
-        list_title = QLabel("📁 圖片檔案")
+        list_title = QLabel(ui_text('📁 圖片檔案'))
         list_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
         list_layout.addWidget(list_title)
 
@@ -129,31 +130,31 @@ class SimpleVideoCreator(QMainWindow):
         button_frame = QFrame()
         button_layout = QVBoxLayout(button_frame)
 
-        button_title = QLabel("🎛️ 操作")
+        button_title = QLabel(ui_text('🎛️ 操作'))
         button_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
         button_layout.addWidget(button_title)
 
-        add_btn = QPushButton("📁 新增圖片")
+        add_btn = QPushButton(ui_text('📁 新增圖片'))
         add_btn.clicked.connect(self.add_images)
         button_layout.addWidget(add_btn)
 
-        up_btn = QPushButton("⬆️ 上移")
+        up_btn = QPushButton(ui_text('⬆️ 上移'))
         up_btn.clicked.connect(self.move_image_up)
         button_layout.addWidget(up_btn)
 
-        down_btn = QPushButton("⬇️ 下移")
+        down_btn = QPushButton(ui_text('⬇️ 下移'))
         down_btn.clicked.connect(self.move_image_down)
         button_layout.addWidget(down_btn)
 
-        reverse_btn = QPushButton("🔄 反轉順序")
+        reverse_btn = QPushButton(ui_text('🔄 反轉順序'))
         reverse_btn.clicked.connect(self.reverse_order)
         button_layout.addWidget(reverse_btn)
 
-        remove_btn = QPushButton("🗑️ 移除")
+        remove_btn = QPushButton(ui_text('🗑️ 移除'))
         remove_btn.clicked.connect(self.remove_selected_image)
         button_layout.addWidget(remove_btn)
 
-        clear_btn = QPushButton("🔄 清空")
+        clear_btn = QPushButton(ui_text('🔄 清空'))
         clear_btn.clicked.connect(self.clear_images)
         button_layout.addWidget(clear_btn)
 
@@ -166,58 +167,58 @@ class SimpleVideoCreator(QMainWindow):
         settings_frame = QFrame()
         settings_layout = QVBoxLayout(settings_frame)
 
-        settings_title = QLabel("⚙️ 設置")
+        settings_title = QLabel(ui_text('⚙️ 設置'))
         settings_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
         settings_layout.addWidget(settings_title)
 
         # 影片比例
         ratio_layout = QHBoxLayout()
-        ratio_layout.addWidget(QLabel("影片比例:"))
+        ratio_layout.addWidget(QLabel(ui_text('影片比例:')))
         self.ratio_combo = QComboBox()
         self.ratio_combo.addItems([
-            "16:9 (YouTube標準)",
+            ui_text('16:9 (YouTube標準)'),
             "9:16 (Shorts/Reels)",
-            "1:1 (方形)",
-            "4:3 (傳統)",
-            "21:9 (電影)",
-            "原始比例"
+            ui_text('1:1 (方形)'),
+            ui_text('4:3 (傳統)'),
+            ui_text('21:9 (電影)'),
+            ui_text('原始比例')
         ])
-        self.ratio_combo.setCurrentText("16:9 (YouTube標準)")
+        self.ratio_combo.setCurrentText(ui_text('16:9 (YouTube標準)'))
         ratio_layout.addWidget(self.ratio_combo)
         ratio_layout.addStretch()
         settings_layout.addLayout(ratio_layout)
 
         # 畫面適配
         fit_layout = QHBoxLayout()
-        fit_layout.addWidget(QLabel("畫面適配:"))
+        fit_layout.addWidget(QLabel(ui_text('畫面適配:')))
         self.fit_combo = QComboBox()
         self.fit_combo.addItems([
-            "黑邊鋪滿 (不裁切)",
-            "滿版裁切 (無黑邊)"
+            ui_text('黑邊鋪滿 (不裁切)'),
+            ui_text('滿版裁切 (無黑邊)')
         ])
-        self.fit_combo.setCurrentText("黑邊鋪滿 (不裁切)")
+        self.fit_combo.setCurrentText(ui_text('黑邊鋪滿 (不裁切)'))
         fit_layout.addWidget(self.fit_combo)
         fit_layout.addStretch()
         settings_layout.addLayout(fit_layout)
 
         # 每張圖片時長
         duration_layout = QHBoxLayout()
-        duration_layout.addWidget(QLabel("每張圖片時長:"))
+        duration_layout.addWidget(QLabel(ui_text('每張圖片時長:')))
         self.duration_spinbox = QSpinBox()
         self.duration_spinbox.setRange(1, 60)
         self.duration_spinbox.setValue(5)
-        self.duration_spinbox.setSuffix(" 秒")
+        self.duration_spinbox.setSuffix(ui_text(' 秒'))
         duration_layout.addWidget(self.duration_spinbox)
         duration_layout.addStretch()
         settings_layout.addLayout(duration_layout)
 
         # 總時長
         total_layout = QHBoxLayout()
-        total_layout.addWidget(QLabel("影片總時長:"))
+        total_layout.addWidget(QLabel(ui_text('影片總時長:')))
         self.total_duration_spinbox = QSpinBox()
         self.total_duration_spinbox.setRange(1, 3600)
         self.total_duration_spinbox.setValue(35)
-        self.total_duration_spinbox.setSuffix(" 秒")
+        self.total_duration_spinbox.setSuffix(ui_text(' 秒'))
         total_layout.addWidget(self.total_duration_spinbox)
         total_layout.addStretch()
         self.encoder = options()
@@ -236,7 +237,7 @@ class SimpleVideoCreator(QMainWindow):
         progress_frame = QFrame()
         progress_layout = QVBoxLayout(progress_frame)
 
-        progress_title = QLabel("📊 轉檔進度")
+        progress_title = QLabel(ui_text('📊 轉檔進度'))
         progress_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
         progress_layout.addWidget(progress_title)
 
@@ -247,13 +248,13 @@ class SimpleVideoCreator(QMainWindow):
         layout.addWidget(progress_frame)
 
         # 輸出按鈕
-        self.export_btn = QPushButton("💾 輸出影片")
+        self.export_btn = QPushButton(ui_text('💾 輸出影片'))
         self.export_btn.clicked.connect(self.export_video)
         self.export_btn.setMinimumHeight(50)
         layout.addWidget(self.export_btn)
 
         # 狀態
-        self.status_label = QLabel("準備就緒")
+        self.status_label = QLabel(ui_text('準備就緒'))
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.status_label.setStyleSheet("color: #888888; font-size: 12px;")
         layout.addWidget(self.status_label)
@@ -264,9 +265,9 @@ class SimpleVideoCreator(QMainWindow):
         each=self.duration_spinbox.value()
         total=self.total_duration_spinbox.value()
         whole,part=divmod(total,each)
-        label=f'{whole} 段 × {each} 秒'
-        if part: label+=f' ＋ 最後一張 {part} 秒'
-        self.plan.setText(f'{label}　｜　共 {total} 秒 · {total*24} 幀')
+        label=ui_text('{} 段 × {} 秒').format(f'{whole}', f'{each}')
+        if part: label+=ui_text(' ＋ 最後一張 {} 秒').format(f'{part}')
+        self.plan.setText(ui_text('{}\u3000｜\u3000共 {} 秒 · {} 幀').format(f'{label}', f'{total}', f'{total * 24}'))
 
     @staticmethod
     def prepare_image(path, size, cover):
@@ -279,8 +280,8 @@ class SimpleVideoCreator(QMainWindow):
 
     def add_images(self):
         files, _ = QFileDialog.getOpenFileNames(
-            self, "選擇圖片檔案", "",
-            "圖片檔案 (*.jpg *.jpeg *.png *.bmp *.gif);;所有檔案 (*.*)"
+            self, ui_text('選擇圖片檔案'), "",
+            ui_text('圖片檔案 (*.jpg *.jpeg *.png *.bmp *.gif);;所有檔案 (*.*)')
         )
 
         if files:
@@ -290,14 +291,14 @@ class SimpleVideoCreator(QMainWindow):
                     self.image_files.append(abs_path)
                     self.image_listbox.addItem(os.path.basename(file))
 
-            self.status_label.setText(f"已新增 {len(files)} 張圖片")
+            self.status_label.setText(ui_text('已新增 {} 張圖片').format(f'{len(files)}'))
 
     def remove_selected_image(self):
         current_row = self.image_listbox.currentRow()
         if current_row >= 0:
             self.image_listbox.takeItem(current_row)
             del self.image_files[current_row]
-            self.status_label.setText("已移除圖片")
+            self.status_label.setText(ui_text('已移除圖片'))
 
     def move_image_up(self):
         """上移圖片"""
@@ -312,7 +313,7 @@ class SimpleVideoCreator(QMainWindow):
 
             # 選中移動後的項目
             self.image_listbox.setCurrentRow(current_row - 1)
-            self.status_label.setText("已上移圖片")
+            self.status_label.setText(ui_text('已上移圖片'))
 
     def move_image_down(self):
         """下移圖片"""
@@ -327,7 +328,7 @@ class SimpleVideoCreator(QMainWindow):
 
             # 選中移動後的項目
             self.image_listbox.setCurrentRow(current_row + 1)
-            self.status_label.setText("已下移圖片")
+            self.status_label.setText(ui_text('已下移圖片'))
 
     def refresh_image_list(self):
         """刷新圖片列表顯示"""
@@ -340,31 +341,31 @@ class SimpleVideoCreator(QMainWindow):
         if len(self.image_files) > 1:
             self.image_files.reverse()
             self.refresh_image_list()
-            self.status_label.setText("已反轉圖片順序")
+            self.status_label.setText(ui_text('已反轉圖片順序'))
 
     def clear_images(self):
         self.image_files = []
         self.image_listbox.clear()
-        self.status_label.setText("已清空所有圖片")
+        self.status_label.setText(ui_text('已清空所有圖片'))
 
     def export_video(self):
         if not self.image_files:
-            QMessageBox.critical(self, "錯誤", "請先選擇圖片檔案")
+            QMessageBox.critical(self, ui_text('錯誤'), ui_text('請先選擇圖片檔案'))
             return
 
         filename, _ = QFileDialog.getSaveFileName(
-            self, "儲存影片", "", "MP4檔案 (*.mp4);;所有檔案 (*.*)"
+            self, ui_text('儲存影片'), "", ui_text('MP4檔案 (*.mp4);;所有檔案 (*.*)')
         )
 
         if not filename: return
         size = {'16:9':(1920,1080),'9:16':(1080,1920),'1:1':(1080,1080),
-                '4:3':(1440,1080),'21:9':(2560,1080)}.get(self.ratio_combo.currentText().split()[0])
+                '4:3':(1440,1080),'21:9':(2560,1080)}.get(('16:9','9:16','1:1','4:3','21:9',None)[self.ratio_combo.currentIndex()])
         args=(tuple(self.image_files),self.duration_spinbox.value(),self.total_duration_spinbox.value(),
-              size,'滿版裁切' in self.fit_combo.currentText(),filename,self.encoder.currentIndex())
+              size,self.fit_combo.currentIndex() == 1,filename,self.encoder.currentIndex())
         self.progress_bar.setVisible(True)
         self.progress_bar.setRange(0,0)
         self.export_btn.setEnabled(False)
-        self.signals.status.emit('正在製作影片…')
+        self.signals.status.emit(ui_text('正在製作影片…'))
         threading.Thread(target=self._export_worker,args=args,daemon=True).start()
 
     def closeEvent(self,event):
@@ -376,16 +377,16 @@ class SimpleVideoCreator(QMainWindow):
     def _export_worker(self,*args):
         try:
             engine=self.render(*args)
-            self.signals.status.emit('已輸出影片 · '+engine)
+            self.signals.status.emit(ui_text('已輸出影片 · ')+engine)
             self.signals.finished.emit()
         except Exception as e:
-            self.signals.status.emit('輸出失敗')
+            self.signals.status.emit(ui_text('輸出失敗'))
             self.signals.error.emit(str(e))
 
     @staticmethod
     def render(paths,each,total,size,cover,output,mode=0):
         if not paths or min(each,total)<1:
-            raise ValueError('請加入圖片並設定正秒數')
+            raise ValueError(ui_text('請加入圖片並設定正秒數'))
         if size is None:
             with Image.open(paths[0]) as im:
                 size=ImageOps.exif_transpose(im).size

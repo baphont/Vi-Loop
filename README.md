@@ -1,12 +1,16 @@
+**繁體中文（台灣）** · [English (US)](README.en-US.md) · [日本語](README.ja-JP.md)
+
 # Vi-Loop｜JC.WORK
 
 圖片轉影片與影片循環
 
+啟動時會依系統的顯示語言選用繁體中文（台灣）、美式英文或日文，其他語言使用英文。
+
 ![Vi-Loop 圖片轉影片與影片循環](docs/vi-banner.svg)
 
-一組照片要輪播一分鐘，或想讓一支短片配合整段音樂的長度？先選手上的素材，再填入想要的總片長。
+選好圖片或短片，再填入總片長。圖片會依序輪播，影片則可依音樂長度調整播放速度和循環次數。
 
-**[下載 Vi-Loop 1.1 原始碼](https://github.com/baphont/Vi-Loop/archive/refs/heads/main.zip)**　·　[作者與其他工具](https://link.jc-factory.net/)
+**[下載 Vi-Loop 原始碼](https://github.com/baphont/Vi-Loop/archive/refs/heads/main.zip)**　·　[作者與其他工具](https://link.jc-factory.net/)
 
 | 手上的素材 | 啟動程式 | 補滿時間的方式 |
 | --- | --- | --- |

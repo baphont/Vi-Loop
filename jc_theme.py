@@ -1,5 +1,6 @@
 """JC.WORK • Qt 6 footer and application colours. No network activity at startup."""
 import os, re
+from jc_i18n import tr
 from PySide6.QtCore import Qt, QSettings, QUrl, QSize
 from PySide6.QtGui import QIcon,QPixmap,QPainter,QDesktopServices,QPalette,QColor
 from PySide6.QtSvg import QSvgRenderer
@@ -47,7 +48,7 @@ class _Drag(QWidget):
         super().__init__(root)
         self.setObjectName("workTools")
         self.setFixedHeight(36)
-        self.setToolTip("拖曳移動 · 雙擊最大化或還原 · 右鍵開啟視窗選單")
+        self.setToolTip(tr("拖曳移動 · 雙擊最大化或還原 · 右鍵開啟視窗選單","Drag to move · Double-click to maximize or restore · Right-click for window controls","ドラッグで移動 · ダブルクリックで最大化／元に戻す · 右クリックでメニュー"))
         self.rims=[]
         self.shortcut=QShortcut(QKeySequence("Alt+Space"),window)
         self.shortcut.activated.connect(lambda:self.menu(self.mapToGlobal(self.rect().bottomLeft())))
@@ -80,10 +81,10 @@ class _Drag(QWidget):
     def menu(self,where):
         w=self.window()
         menu=QMenu(self)
-        menu.addAction("還原" if w.isMaximized() else "最大化",self.toggle)
-        menu.addAction("最小化",w.showMinimized)
+        menu.addAction(tr("還原","Restore","元に戻す") if w.isMaximized() else tr("最大化","Maximize","最大化"),self.toggle)
+        menu.addAction(tr("最小化","Minimize","最小化"),w.showMinimized)
         menu.addSeparator()
-        menu.addAction("關閉\tAlt+F4",w.close)
+        menu.addAction(tr("關閉","Close","閉じる")+"\tAlt+F4",w.close)
         menu.exec(where)
         menu.deleteLater()
     def contextMenuEvent(self,e):
@@ -121,8 +122,8 @@ def _frame(window,root,key):
         line.addStretch()
     x=QPushButton("×",strip)
     x.setObjectName("workClose")
-    x.setAccessibleName("關閉")
-    x.setToolTip("關閉 (Alt+F4)")
+    x.setAccessibleName(tr("關閉","Close","閉じる"))
+    x.setToolTip(tr("關閉","Close","閉じる")+" (Alt+F4)")
     x.setFixedSize(40,32)
     x.setCursor(Qt.PointingHandCursor)
     x.setAutoDefault(False)
@@ -157,14 +158,14 @@ def install(window, key):
     bar.setFixedHeight(44)
     row=QHBoxLayout(bar);row.setContentsMargins(13,2,13,2);row.setSpacing(14)
     group=QButtonGroup(bar);group.setExclusive(True)
-    dark=QRadioButton('深色',bar);light=QRadioButton('淺色',bar)
+    dark=QRadioButton(tr('深色','Dark','ダーク'),bar);light=QRadioButton(tr('淺色','Light','ライト'),bar)
     for i,b in enumerate((dark,light)):
         b.setObjectName(('teaDark','teaLight')[i])
         group.addButton(b,i);row.addWidget(b)
         b.setCursor(Qt.PointingHandCursor);b.setMinimumHeight(34)
     row.addStretch(1)
     brand=QPushButton(bar);brand.setObjectName('teaLink');brand.setFlat(True)
-    brand.setAccessibleName('JC.WORK');brand.setToolTip('JC.WORK 連結頁')
+    brand.setAccessibleName('JC.WORK');brand.setToolTip(tr('JC.WORK 連結頁','JC.WORK links','JC.WORK リンク集'))
     brand.setCursor(Qt.PointingHandCursor);brand.setFixedSize(146,36)
     brand.setIconSize(QSize(132,23));brand.setAutoDefault(False)
     brand.clicked.connect(lambda checked=False:QDesktopServices.openUrl(QUrl(LINK)))

@@ -1,4 +1,5 @@
 """FFmpeg encoding and interface utilities for Vi-Loop."""
+from jc_i18n import msg as ui_text, tr
 import os
 from jc_brand import BRAND_URL, brand_icon, brand_pixmap
 from pathlib import Path
@@ -20,7 +21,7 @@ def ffmpeg():
     exe = shutil.which('ffmpeg')
     if exe:
         return exe
-    raise RuntimeError('找不到 FFmpeg，請將 VI_FFMPEG 設為執行檔的完整路徑。')
+    raise RuntimeError(ui_text('找不到 FFmpeg，請將 VI_FFMPEG 設為執行檔的完整路徑。'))
 
 
 def process(args):
@@ -32,8 +33,8 @@ def process(args):
 def options():
     from PySide6.QtWidgets import QComboBox
     combo = QComboBox()
-    combo.addItems(['自動 · 優先 NVIDIA，失敗改 CPU', 'CPU · H.264', 'NVIDIA · NVENC'])
-    combo.setToolTip('自動會先試編 3 幀。選擇 NVIDIA 時若無法使用，將直接回報原因。')
+    combo.addItems([ui_text('自動 · 優先 NVIDIA，失敗改 CPU'), 'CPU · H.264', 'NVIDIA · NVENC'])
+    combo.setToolTip(ui_text('自動會先試編 3 幀。選擇 NVIDIA 時若無法使用，將直接回報原因。'))
     return combo
 
 
@@ -65,7 +66,7 @@ def transcode(args, output, mode=0):
 def encode(args, output):
     r = process(['-v','error','-n'] + args + ['-movflags','+faststart',output])
     if r.returncode or not Path(output).is_file():
-        raise RuntimeError(r.stderr.strip()[-500:] or '影片編碼失敗')
+        raise RuntimeError(r.stderr.strip()[-500:] or ui_text('影片編碼失敗'))
 
 
 @contextmanager
@@ -74,14 +75,14 @@ def mp4_output(path):
     if dest.suffix.lower() != '.mp4':
         dest = Path(str(dest)+'.mp4')
     if dest.exists():
-        raise FileExistsError('為保護原檔，請改用未使用的檔名。')
+        raise FileExistsError(ui_text('為保護原檔，請改用未使用的檔名。'))
     with tempfile.TemporaryDirectory(dir=dest.parent) as directory:
         tmp = Path(directory)/'render.mp4'
         yield tmp
         if not tmp.is_file() or tmp.stat().st_size < 50:
-            raise RuntimeError('未產生有效成品')
+            raise RuntimeError(ui_text('未產生有效成品'))
         if dest.exists():
-            raise FileExistsError('同名檔案已存在')
+            raise FileExistsError(ui_text('同名檔案已存在'))
         tmp.rename(dest)
 
 def finish_window(window, primary, label):

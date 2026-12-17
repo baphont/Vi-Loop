@@ -1,3 +1,4 @@
+from jc_i18n import msg as ui_text, tr
 import sys
 import os
 import re
@@ -36,13 +37,13 @@ def get_video_info(path):
     text=result.stderr
     dur=_parse_duration_from_ffmpeg_output(text)
     if not dur or 'Video:' not in text or dur<=0:
-        raise ValueError('無法辨識影片或片長')
+        raise ValueError(ui_text('無法辨識影片或片長'))
     has_audio='Audio:' in text
     compatible='Video: h264' in text and ('Audio: aac' in text or not has_audio)
     match=re.search(r'Video:[^\n]*?([0-9.]+) fps',text)
     fps=float(match.group(1)) if match else 0.
     if fps<=0:
-        raise ValueError('無法讀取影片幀率')
+        raise ValueError(ui_text('無法讀取影片幀率'))
     standard={23.98:24000/1001,29.97:30000/1001,59.94:60000/1001}
     fps=standard.get(fps,fps)
     # Remove hundredth-second container rounding for standard short CFR clips.
@@ -53,8 +54,8 @@ def get_video_info(path):
 
 
 def plan(duration, target, native=False):
-    if duration <= 0: raise ValueError('無效片長')
-    if target<=0: raise ValueError('請指定正秒數')
+    if duration <= 0: raise ValueError(ui_text('無效片長'))
+    if target<=0: raise ValueError(ui_text('請指定正秒數'))
     count=max(1,round(target/duration))
     speed=1 if native or abs(duration*count-target)<1e-5 else count*duration/target
     return count, speed, count*duration/speed
@@ -84,9 +85,9 @@ def render(source, output, target, native=False, mode=0):
             try:
                 if audio and count>1:
                     encode(args+['-c:v','copy']+audio_args,tmp)
-                    return '影像直拷 · 音軌重新對齊'
+                    return ui_text('影像直拷 · 音軌重新對齊')
                 encode(args+['-c','copy'],tmp)
-                return '原速直拷 · 影音未重編'
+                return ui_text('原速直拷 · 影音未重編')
             except RuntimeError:
                 if tmp.exists():
                     tmp.rename(tmp.with_suffix('.remux-failed'))
@@ -133,7 +134,7 @@ class ViVLoop(QMainWindow):
         self.setup_ui()
         self.setup_dark_theme()
         from vi_runtime import finish_window
-        finish_window(self,self.export_btn,'Vi-Loop　影片循環')
+        finish_window(self,self.export_btn,ui_text('Vi-Loop\u3000影片循環'))
         from jc_theme import install
         install(self,"Vi-Loop")
 
@@ -182,16 +183,16 @@ class ViVLoop(QMainWindow):
         in_frame = QFrame()
         in_l = QVBoxLayout(in_frame)
 
-        in_title = QLabel("📼 輸入影片")
+        in_title = QLabel(ui_text('📼 輸入影片'))
         in_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
         in_l.addWidget(in_title)
 
         row = QHBoxLayout()
-        self.input_label = QLabel("尚未選擇影片")
+        self.input_label = QLabel(ui_text('尚未選擇影片'))
         self.input_label.setStyleSheet("color: #AAAAAA;")
         row.addWidget(self.input_label)
 
-        pick_btn = QPushButton("📁 選擇影片")
+        pick_btn = QPushButton(ui_text('📁 選擇影片'))
         pick_btn.clicked.connect(self.pick_video)
         row.addWidget(pick_btn)
         in_l.addLayout(row)
@@ -202,26 +203,26 @@ class ViVLoop(QMainWindow):
         s_frame = QFrame()
         s_l = QVBoxLayout(s_frame)
 
-        s_title = QLabel("⚙️ 設置")
+        s_title = QLabel(ui_text('⚙️ 設置'))
         s_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
         s_l.addWidget(s_title)
 
         total_row = QHBoxLayout()
-        total_row.addWidget(QLabel("輸出總時長:"))
+        total_row.addWidget(QLabel(ui_text('輸出總時長:')))
         self.total_spin = QSpinBox()
         self.total_spin.setRange(1, 24 * 3600)
         self.total_spin.setValue(12 * 60)
-        self.total_spin.setSuffix(" 秒")
+        self.total_spin.setSuffix(ui_text(' 秒'))
         total_row.addWidget(self.total_spin)
         total_row.addStretch()
         s_l.addLayout(total_row)
 
         self.strategy=QComboBox()
-        self.strategy.addItems(['貼近指定片長 · 微調倍速','原速完整循環 · 取最接近的整圈'])
+        self.strategy.addItems([ui_text('貼近指定片長 · 微調倍速'),ui_text('原速完整循環 · 取最接近的整圈')])
         self.encoder=options()
         total_row.addWidget(self.strategy)
         s_l.addWidget(self.encoder)
-        self.plan_label=QLabel('H.264 搭配 AAC 或無聲時，原速優先複製畫面。')
+        self.plan_label=QLabel(ui_text('H.264 搭配 AAC 或無聲時，原速優先複製畫面。'))
         self.plan_label.setStyleSheet('color:#75D694; font-weight:600; padding:6px')
         s_l.addWidget(self.plan_label)
         self.source_info=None
@@ -232,7 +233,7 @@ class ViVLoop(QMainWindow):
         # Progress
         p_frame = QFrame()
         p_l = QVBoxLayout(p_frame)
-        p_title = QLabel("📊 轉檔進度")
+        p_title = QLabel(ui_text('📊 轉檔進度'))
         p_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
         p_l.addWidget(p_title)
 
@@ -244,12 +245,12 @@ class ViVLoop(QMainWindow):
         layout.addWidget(p_frame)
 
         # Export
-        self.export_btn = QPushButton("💾 輸出 Loop 影片")
+        self.export_btn = QPushButton(ui_text('💾 輸出 Loop 影片'))
         self.export_btn.setMinimumHeight(42)
         self.export_btn.clicked.connect(self.export)
         layout.addWidget(self.export_btn)
 
-        self.status_label = QLabel("準備就緒")
+        self.status_label = QLabel(ui_text('準備就緒'))
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.status_label.setStyleSheet("color: #888888; font-size: 12px;")
         layout.addWidget(self.status_label)
@@ -259,9 +260,9 @@ class ViVLoop(QMainWindow):
     def pick_video(self):
         f, _ = QFileDialog.getOpenFileName(
             self,
-            "選擇影片",
+            ui_text('選擇影片'),
             "",
-            "Video Files (*.mp4 *.mov *.mkv *.avi *.webm);;All Files (*.*)"
+            tr('影片','Videos','動画') + ' (*.mp4 *.mov *.mkv *.avi *.webm);;' + tr('所有檔案','All files','すべてのファイル') + ' (*.*)'
         )
         if not f:
             return
@@ -273,14 +274,14 @@ class ViVLoop(QMainWindow):
         except Exception as exc:
             self.input_video=None
             self.source_info=None
-            self.input_label.setText('尚未選擇影片')
+            self.input_label.setText(ui_text('尚未選擇影片'))
             self.status_label.setText(str(exc))
-            self.plan_label.setText('請重新選擇影片')
+            self.plan_label.setText(ui_text('請重新選擇影片'))
             return
         self.input_video = os.path.abspath(f)
         self.update_plan()
         self.input_label.setText(os.path.basename(self.input_video))
-        self.status_label.setText("已選擇影片")
+        self.status_label.setText(ui_text('已選擇影片'))
 
     def update_plan(self):
         if not self.source_info: return
@@ -288,8 +289,8 @@ class ViVLoop(QMainWindow):
         count,speed,out=plan(duration,self.total_spin.value(),self.strategy.currentIndex()==1)
         direct=ok and speed==1
         self.encoder.setEnabled(not direct)
-        method=('畫面直拷 · 音軌對齊' if self.source_info[1] and count>1 else '優先直拷') if direct else '重新編碼'
-        self.plan_label.setText(f'原片 {duration:.2f} 秒   ×   {count} 圈    ｜    {speed:.4f} 倍速    ｜    預計 {out:.2f} 秒   ·   {method}')
+        method=(ui_text('畫面直拷 · 音軌對齊') if self.source_info[1] and count>1 else ui_text('優先直拷')) if direct else ui_text('重新編碼')
+        self.plan_label.setText(ui_text('原片 {} 秒   ×   {} 圈    ｜    {} 倍速    ｜    預計 {} 秒   ·   {}').format(f'{duration:.2f}', f'{count}', f'{speed:.4f}', f'{out:.2f}', f'{method}'))
 
     def closeEvent(self,event):
         if not self.export_btn.isEnabled():
@@ -299,10 +300,10 @@ class ViVLoop(QMainWindow):
 
     def export(self):
         if not self.input_video:
-            QMessageBox.critical(self, "錯誤", "請先選擇影片")
+            QMessageBox.critical(self, ui_text('錯誤'), ui_text('請先選擇影片'))
             return
 
-        out, _ = QFileDialog.getSaveFileName(self, "儲存影片", "", "MP4檔案 (*.mp4);;所有檔案 (*.*)")
+        out, _ = QFileDialog.getSaveFileName(self, ui_text('儲存影片'), "", ui_text('MP4檔案 (*.mp4);;所有檔案 (*.*)'))
         if not out:
             return
 
@@ -310,27 +311,27 @@ class ViVLoop(QMainWindow):
         self.export_btn.setEnabled(False)
         if not out.lower().endswith('.mp4'):out+='.mp4'
         args=(self.input_video,out,self.total_spin.value(),self.strategy.currentIndex()==1,self.encoder.currentIndex())
-        self.status_label.setText('處理中…')
+        self.status_label.setText(ui_text('處理中…'))
         threading.Thread(target=self._worker,args=args,daemon=True).start()
 
     def _worker(self,src,out,total,native,mode):
         try:
             engine=render(src,out,total,native,mode)
-            self.signals.status.emit(f'已完成 · {engine}')
+            self.signals.status.emit(ui_text('已完成 · {}').format(f'{engine}'))
             self.signals.finished.emit(out)
         except Exception as e:
-            self.signals.status.emit('無法輸出')
+            self.signals.status.emit(ui_text('無法輸出'))
             self.signals.error.emit(str(e))
 
     def on_finished(self, output_file: str):
         self.progress.setVisible(False)
         self.export_btn.setEnabled(True)
-        QMessageBox.information(self, "成功", f"輸出完成！\n{output_file}")
+        QMessageBox.information(self, ui_text('成功'), ui_text('輸出完成！\n{}').format(f'{output_file}'))
 
     def on_error(self, msg: str):
         self.progress.setVisible(False)
         self.export_btn.setEnabled(True)
-        QMessageBox.critical(self, "錯誤", msg)
+        QMessageBox.critical(self, ui_text('錯誤'), msg)
 
     def on_status(self, msg: str):
         self.status_label.setText(msg)
