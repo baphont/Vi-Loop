@@ -34,6 +34,8 @@ class SimpleVideoCreator(QMainWindow):
         self.setup_signals()
         from vi_runtime import finish_window
         finish_window(self,self.export_btn,'Vi-iLoop　圖片輪播')
+        from jc_theme import install
+        install(self,"Vi-iLoop")
 
     def setup_dark_theme(self):
         self.setStyleSheet("""

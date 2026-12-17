@@ -13,6 +13,15 @@
 | 一張或多張圖片 | Vi-iLoop.py | 依序輪播，最後一張只播放剩下的秒數。 |
 | 一支影片 | Vi-VLoop.py | 選擇原速播完整圈，或微調倍速貼近目標。 |
 
+## 無標題列介面
+
+拖曳頂端空白處移動視窗，雙擊可最大化或還原。右鍵開啟視窗選單，按右上角 × 關閉。左下角可切換配色。
+
+| 深色 · 原配色 | 淺色 · 焙茶 |
+| --- | --- |
+| ![Vi-Loop dark](docs/preview-dark.png) | ![Vi-Loop light](docs/preview-light.png) |
+| ![Vi-iLoop dark](docs/vi-iloop-dark.png) | ![Vi-iLoop light](docs/vi-iloop-light.png) |
+
 ## 快速開始
 
 解壓後在專案資料夾開啟 Windows PowerShell。使用 Python 3.11 建立獨立環境，只需設定一次。

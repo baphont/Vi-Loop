@@ -134,6 +134,8 @@ class ViVLoop(QMainWindow):
         self.setup_dark_theme()
         from vi_runtime import finish_window
         finish_window(self,self.export_btn,'Vi-Loop　影片循環')
+        from jc_theme import install
+        install(self,"Vi-Loop")
 
     def setup_dark_theme(self):
         self.setStyleSheet("""
