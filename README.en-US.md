@@ -1,6 +1,6 @@
 [繁體中文（台灣）](README.md) · **English (US)** · [日本語](README.ja-JP.md)
 
-# Vi-Loop｜JC.WORK
+# Vi-Loop｜JC.WAAKU
 
 Turn stills into a slideshow or loop a clip to fit a soundtrack.
 

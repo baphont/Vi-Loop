@@ -29,9 +29,9 @@ def pack(folder,out,icon,key,version):
         (tmp/'files.txt').write_text('\n'.join(manifest),encoding='utf8')
         def cs(s):return json.dumps(s,ensure_ascii=False)
         (tmp/'BuildInfo.cs').write_text(f'''using System.Reflection;
-[assembly: AssemblyCompany("JC.WORK")]
-[assembly: AssemblyCopyright("JC.WORK")]
-[assembly: AssemblyTitle({cs(title+'｜JC.WORK')})]
+[assembly: AssemblyCompany("JC.WAAKU")]
+[assembly: AssemblyCopyright("JC.WAAKU")]
+[assembly: AssemblyTitle({cs(title+'｜JC.WAAKU')})]
 [assembly: AssemblyProduct({cs(title)})]
 [assembly: AssemblyVersion("{version}")]
 [assembly: AssemblyFileVersion("{version}")]

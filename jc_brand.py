@@ -1,4 +1,4 @@
-"""JC.WORK artwork shared by the launcher, Qt windows and previews."""
+"""JC.WAAKU artwork shared by the launcher, Qt windows and previews."""
 from functools import lru_cache
 from pathlib import Path
 import zipfile
@@ -21,7 +21,7 @@ def image_bytes():
 def brand_pixmap(size):
     image = QPixmap()
     if not image.loadFromData(image_bytes(), 'PNG'):
-        raise RuntimeError('JC.WORK logo is unavailable')
+        raise RuntimeError('JC.WAAKU logo is unavailable')
     return image.scaled(size, size, Qt.KeepAspectRatio, Qt.SmoothTransformation)
 
 

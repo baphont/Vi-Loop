@@ -1,6 +1,6 @@
 [繁體中文（台灣）](README.md) · [English (US)](README.en-US.md) · **日本語**
 
-# Vi-Loop｜JC.WORK
+# Vi-Loop｜JC.WAAKU
 
 画像のスライドショーと動画のループ再生
 

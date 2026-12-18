@@ -104,7 +104,7 @@ def finish_window(window, primary, label):
             obj.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
             obj.setText(f'<img src="data:image/png;base64,{logo}" width="32" height="32" valign="middle"/>'
                         f'　<span style="font-weight:700;color:#ecf5f1">{label}</span>'
-                        f'　 ·　<a href="{BRAND_URL}" style="text-decoration:none;color:#74DCAC">JC.WORK ↗</a>')
+                        f'　 ·　<a href="{BRAND_URL}" style="text-decoration:none;color:#74DCAC">JC.WAAKU ↗</a>')
             continue
         text=re.sub(r'^[\U00010000-\U0010ffff\u2600-\u27ff\ufe0f\u2b00-\u2bff]+\s*','',obj.text())
         if text!=obj.text(): obj.setText(text)

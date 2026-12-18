@@ -1,4 +1,4 @@
-// JC.WORK Windows x64 launcher. Compile with BuildInfo.cs and the embedded package.
+// JC.WAAKU Windows x64 launcher. Compile with BuildInfo.cs and the embedded package.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -72,7 +72,7 @@ static class Launcher {
             form.ShowInTaskbar=false;
             form.ClientSize=new Size(360,100);
             form.BackColor=Color.FromArgb(33,34,36);form.ForeColor=Color.White;
-            form.Font=new Font("Segoe UI",11);form.Text=Build.Title+"｜JC.WORK";
+            form.Font=new Font("Segoe UI",11);form.Text=Build.Title+"｜JC.WAAKU";
             form.Controls.Add(label);form.Controls.Add(bar);
             if(!Test){form.Show();form.Refresh();}
             if(Hash(zipData)!=Build.Id)throw new InvalidDataException("Package checksum mismatch.");
@@ -131,7 +131,7 @@ static class Launcher {
             };
             using(var child=Process.Start(start)){child.WaitForExit();return child.ExitCode;}
         }catch(Exception ex){
-            if(!Test)MessageBox.Show(TextFor("無法啟動。請確認可用磁碟空間或重新下載。","Cannot start. Check free disk space or download again.","起動できません。空き容量を確認するか、再ダウンロードしてください。")+"\n"+ex.Message,Build.Title+"｜JC.WORK",MessageBoxButtons.OK,MessageBoxIcon.Error);
+            if(!Test)MessageBox.Show(TextFor("無法啟動。請確認可用磁碟空間或重新下載。","Cannot start. Check free disk space or download again.","起動できません。空き容量を確認するか、再ダウンロードしてください。")+"\n"+ex.Message,Build.Title+"｜JC.WAAKU",MessageBoxButtons.OK,MessageBoxIcon.Error);
             return 1;
         }
     }

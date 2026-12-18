@@ -1,6 +1,6 @@
 **繁體中文（台灣）** · [English (US)](README.en-US.md) · [日本語](README.ja-JP.md)
 
-# Vi-Loop｜JC.WORK
+# Vi-Loop｜JC.WAAKU
 
 圖片轉影片與影片循環
 

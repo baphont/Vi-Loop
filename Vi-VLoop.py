@@ -122,7 +122,7 @@ class ViVLoop(QMainWindow):
     def __init__(self):
         super().__init__()
         self.resize(900,600)
-        self.setWindowTitle("Vi-Loop｜JC.WORK")
+        self.setWindowTitle("Vi-Loop｜JC.WAAKU")
 
         self.signals = WorkerSignals()
         self.signals.finished.connect(self.on_finished)

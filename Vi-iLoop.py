@@ -26,7 +26,7 @@ class SimpleVideoCreator(QMainWindow):
     def __init__(self):
         super().__init__()
         self.resize(920, 760)
-        self.setWindowTitle("Vi-iLoop｜JC.WORK")
+        self.setWindowTitle("Vi-iLoop｜JC.WAAKU")
         self.image_files = []
         self.signals = WorkerSignals()
 
