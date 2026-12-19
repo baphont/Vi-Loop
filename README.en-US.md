@@ -2,7 +2,7 @@
 
 # Vi-Loop｜JC.WAAKU
 
-Vi-Loop calculates how many times to repeat a video. Choose a clip, enter the target duration and decide whether to keep the original speed or adjust it to fit. For a slideshow, open Vi-iLoop in the same download.
+Vi-Loop calculates how many times to repeat a clip for a target duration. Vi-iLoop turns a sequence of images into a slideshow. Both save the result as an MP4.
 
 ![Vi-Loop](docs/vi-banner.svg)
 
