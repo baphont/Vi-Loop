@@ -109,7 +109,7 @@ def finish_window(window, primary, label):
         text=re.sub(r'^[\U00010000-\U0010ffff\u2600-\u27ff\ufe0f\u2b00-\u2bff]+\s*','',obj.text())
         if text!=obj.text(): obj.setText(text)
     window.setStyleSheet(window.styleSheet()+"""
-        QWidget {background-color:#161a1e; color:#e5eaef; font-family:'Microsoft JhengHei UI','Microsoft JhengHei','Segoe UI';}
+        QWidget {background-color:#161a1e; color:#e5eaef; }
         QPushButton, QLineEdit, QComboBox, QSpinBox {background:#252c33; border:1px solid #404950;
             color:#eff4f7; border-radius:5px; font-size:13px; min-height:21px; padding:4px 9px;}
         QPushButton:hover {background:#34414b; border-color:#8397a4}

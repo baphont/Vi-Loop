@@ -41,6 +41,10 @@ Drag the top bar to move the window, double-click to maximize or restore it, or 
 
 Open the Windows x64 EXE directly. It includes Python. The first launch after each download or update can take a moment while the app unpacks its files to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those files.
 
+## Interface font
+
+[WAAKU Fold](fonts/README.md) SemiBold 600 is bundled with the app. It works offline without a separate font installation. Keep the copyright notice and [SIL OFL 1.1 license](fonts/OFL.txt) with the font when redistributing it.
+
 ## Run from source
 
 [Download source ZIP](https://github.com/baphont/Vi-Loop/archive/refs/heads/main.zip)

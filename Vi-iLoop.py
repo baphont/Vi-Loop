@@ -115,7 +115,7 @@ class SimpleVideoCreator(QMainWindow):
         list_layout = QVBoxLayout(list_frame)
 
         list_title = QLabel(ui_text('📁 圖片檔案'))
-        list_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
+        list_title.setFont(QFont(QApplication.font().family(), 12, QFont.Weight.DemiBold))
         list_layout.addWidget(list_title)
 
         self.image_listbox = QListWidget()
@@ -131,7 +131,7 @@ class SimpleVideoCreator(QMainWindow):
         button_layout = QVBoxLayout(button_frame)
 
         button_title = QLabel(ui_text('🎛️ 操作'))
-        button_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
+        button_title.setFont(QFont(QApplication.font().family(), 12, QFont.Weight.DemiBold))
         button_layout.addWidget(button_title)
 
         add_btn = QPushButton(ui_text('📁 新增圖片'))
@@ -168,7 +168,7 @@ class SimpleVideoCreator(QMainWindow):
         settings_layout = QVBoxLayout(settings_frame)
 
         settings_title = QLabel(ui_text('⚙️ 設置'))
-        settings_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
+        settings_title.setFont(QFont(QApplication.font().family(), 12, QFont.Weight.DemiBold))
         settings_layout.addWidget(settings_title)
 
         # 影片比例
@@ -238,7 +238,7 @@ class SimpleVideoCreator(QMainWindow):
         progress_layout = QVBoxLayout(progress_frame)
 
         progress_title = QLabel(ui_text('📊 轉檔進度'))
-        progress_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
+        progress_title.setFont(QFont(QApplication.font().family(), 12, QFont.Weight.DemiBold))
         progress_layout.addWidget(progress_title)
 
         self.progress_bar = QProgressBar()
@@ -411,6 +411,8 @@ class SimpleVideoCreator(QMainWindow):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    from jc_font import install_font
+    install_font(app)
     window = SimpleVideoCreator()
     if len(sys.argv)>1:
         window.image_files.extend(sys.argv[1:])

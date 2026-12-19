@@ -38,7 +38,7 @@ def pack(folder,out,icon,key,version):
 internal static class Build {{
  public const string Id="{h}", Title={cs(title)}, Key={cs(key)}, Exe={cs(exe.name)};
 }}''',encoding='utf-8-sig')
-        cmd=[str(cc),'/nologo','/utf8output','/codepage:65001','/target:winexe','/platform:x64','/optimize+','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.IO.Compression.dll','/win32icon:app.ico','/resource:package.zip,runtime','/resource:files.txt,files','/out:bootstrap.exe',str(launcher),'BuildInfo.cs']
+        cmd=[str(cc),'/nologo','/utf8output','/codepage:65001','/target:winexe','/platform:x64','/optimize+','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.IO.Compression.dll','/win32icon:app.ico','/resource:package.zip,runtime','/resource:files.txt,files','/out:bootstrap.exe',str(launcher),str(launcher.with_name('BrandFont.cs')),'BuildInfo.cs']
         subprocess.run(cmd,cwd=tmp,check=True)
         dst=out/exe.name
         shutil.copy2(tmp/'bootstrap.exe',dst)

@@ -72,10 +72,15 @@ static class Launcher {
             form.ShowInTaskbar=false;
             form.ClientSize=new Size(360,100);
             form.BackColor=Color.FromArgb(33,34,36);form.ForeColor=Color.White;
-            form.Font=new Font("Segoe UI",11);form.Text=Build.Title+"｜JC.WAAKU";
+            if(Hash(zipData)!=Build.Id)throw new InvalidDataException("Package checksum mismatch.");
+            zipData.Position=0;
+            using(var fonts=new ZipArchive(zipData,ZipArchiveMode.Read,true)){
+                var entry=fonts.GetEntry("_internal/fonts/WAAKUFold-SemiBold.ttf");
+                if(entry!=null)using(var stream=entry.Open())form.Font=BrandFont.Load(stream,11);
+            }
+            zipData.Position=0;form.Text=Build.Title+"｜JC.WAAKU";
             form.Controls.Add(label);form.Controls.Add(bar);
             if(!Test){form.Show();form.Refresh();}
-            if(Hash(zipData)!=Build.Id)throw new InvalidDataException("Package checksum mismatch.");
             zipData.Position=0;
             using(var zip=new ZipArchive(zipData,ZipArchiveMode.Read)){
                 long total=zipData.Length,done=0;

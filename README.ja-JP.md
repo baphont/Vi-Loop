@@ -41,6 +41,10 @@ Vi-Loop は指定した長さに合わせて動画の繰り返し回数を自動
 
 Windows x64 版の EXE は Python をインストールせずに実行できます。初回と更新後の初回は `%LOCALAPPDATA%\JC.WORK\Runtime` に必要なファイルを展開するため、起動に少し時間がかかります。次回からは展開済みのファイルを使います。
 
+## 画面のフォント
+
+[WAAKU Fold](fonts/README.md) SemiBold 600 を同梱しています。フォントのインストールや起動時のダウンロードは不要です。フォントを再配布する際は著作権表示と [SIL OFL 1.1](fonts/OFL.txt) のライセンス文書を同梱してください。
+
 ## ソースコードから起動する
 
 [ソースコードをダウンロード（ZIP）](https://github.com/baphont/Vi-Loop/archive/refs/heads/main.zip)

@@ -184,7 +184,7 @@ class ViVLoop(QMainWindow):
         in_l = QVBoxLayout(in_frame)
 
         in_title = QLabel(ui_text('📼 輸入影片'))
-        in_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
+        in_title.setFont(QFont(QApplication.font().family(), 12, QFont.Weight.DemiBold))
         in_l.addWidget(in_title)
 
         row = QHBoxLayout()
@@ -204,7 +204,7 @@ class ViVLoop(QMainWindow):
         s_l = QVBoxLayout(s_frame)
 
         s_title = QLabel(ui_text('⚙️ 設置'))
-        s_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
+        s_title.setFont(QFont(QApplication.font().family(), 12, QFont.Weight.DemiBold))
         s_l.addWidget(s_title)
 
         total_row = QHBoxLayout()
@@ -234,7 +234,7 @@ class ViVLoop(QMainWindow):
         p_frame = QFrame()
         p_l = QVBoxLayout(p_frame)
         p_title = QLabel(ui_text('📊 轉檔進度'))
-        p_title.setFont(QFont("Microsoft JhengHei", 12, QFont.Weight.Bold))
+        p_title.setFont(QFont(QApplication.font().family(), 12, QFont.Weight.DemiBold))
         p_l.addWidget(p_title)
 
         self.progress = QProgressBar()
@@ -339,6 +339,8 @@ class ViVLoop(QMainWindow):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    from jc_font import install_font
+    install_font(app)
     w = ViVLoop()
     if len(sys.argv)>1: w.load_source(sys.argv[1])
     w.show()

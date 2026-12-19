@@ -280,6 +280,8 @@ def install(window, key):
             ok=bool(window.windowFlags() & Qt.FramelessWindowHint) and window.workClose.isVisible() and not brand.icon().isNull() and window.windowTitle().endswith("｜JC.WAAKU")
             for choice,mode in ((light,"light"),(dark,"dark")):
                 choice.click()
+                from jc_font import verify_font
+                ok = verify_font(window, mode) and ok
                 ok=ok and (mode!="dark" or window.styleSheet()==original) and choice.isChecked() and bar.property("mode")==mode and not brand.icon().isNull()
             QApplication.exit(0 if ok else 7)
         QTimer.singleShot(100,smoke)
