@@ -2,80 +2,67 @@
 
 # Vi-Loop｜JC.WAAKU
 
-Turn stills into a slideshow or loop a clip to fit a soundtrack.
-
-The app follows your system display language. It supports Traditional Chinese (Taiwan), US English, and Japanese. Other languages default to English.
+Vi-Loop calculates how many times to repeat a video. Choose a clip, enter the target duration and decide whether to keep the original speed or adjust it to fit. For a slideshow, open Vi-iLoop in the same download.
 
 ![Vi-Loop](docs/vi-banner.svg)
 
-[Download the source code](https://github.com/baphont/Vi-Loop/archive/refs/heads/main.zip) · [More tools](https://link.jc-factory.net/)
+## Vi-Loop · Repeat a video
 
-| Input | Script | How it fills the requested duration |
-| --- | --- | --- |
-| One or more images | `Vi-iLoop.py` | Repeat the sequence, shortening the last slide if necessary. |
-| One video | `Vi-VLoop.py` | Repeat the entire clip at its original speed or adjust the speed to fit. |
+1. Click **Choose video** and enter the total duration in seconds.
+2. **Adjust speed to match duration** changes playback speed. **Whole loops at original speed** keeps the speed and uses the nearest whole number of plays. The result can be longer or shorter than requested.
+3. Click **Export loop** and choose a new MP4 filename.
 
-> [!NOTE]
-> **The EXE takes longer to start the first time.** On first launch and after each update, the app extracts the required components to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those local files without extracting them again.
->
-> The single-file Windows x64 EXE runs without a separate installation of Python or FreeCAD. Only follow the Python and dependency setup instructions below if you run from source.
+## Vi-iLoop · Make a slideshow
 
-## Window controls
+1. Click **Add images**. Move individual images up or down, or reverse the entire list.
+2. Set the time per image and the total duration. The list repeats as needed. The last slide uses only the time left.
+3. Choose **Fit with black bars** to keep every edge or **Crop to fill** to trim the edges. Check the aspect ratio and click **Export video**.
 
-Drag the empty space at the top to move the window. Double-click there to maximize or restore it, or right-click for the window menu. Use × to close the app and the buttons at the bottom left to change themes.
+Keep the original aspect ratio or choose 16:9, 9:16, 1:1, 4:3 or 21:9. Transparent areas appear black. The output is a 24 fps MP4.
 
-| Dark · Original | Light · Hojicha |
+## Output and limits
+
+Choose a new name. Existing files are preserved. Vi-Loop uses the first video and audio tracks. Short clips with a constant frame rate work best. Variable frame rates, HDR, long videos and multichannel audio have limited testing.
+
+At original speed the app tries to copy compatible H.264 video directly. It aligns repeated audio and encodes it as AAC. Re-encoding supports CPU and NVIDIA NVENC. Auto tests the encoder first. Set `VI_FFMPEG` to the path of FFmpeg 7.1 to use a specific copy.
+
+## Window controls and previews
+
+At startup, the app uses your Windows display language. It supports Traditional Chinese, English and Japanese. Other languages default to English.
+
+Drag the top bar to move the window, double-click to maximize or restore it, or right-click for the window menu. Click × to close. Switch themes at the bottom left.
+
+| Dark | Light · Hojicha |
 | --- | --- |
 | ![Vi-Loop dark](docs/en-US/preview-dark.png) | ![Vi-Loop light](docs/en-US/preview-light.png) |
 | ![Vi-iLoop dark](docs/en-US/vi-iloop-dark.png) | ![Vi-iLoop light](docs/en-US/vi-iloop-light.png) |
 
+## First launch on Windows
+
+Open the Windows x64 EXE directly. It includes Python. The first launch after each download or update can take a moment while the app unpacks its files to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those files.
+
 ## Run from source
 
-Extract the project, open Windows PowerShell in the project folder, and use Python 3.11 to create a virtual environment. Run this once.
+[Download source ZIP](https://github.com/baphont/Vi-Loop/archive/refs/heads/main.zip)
 
-~~~powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-~~~
-
-Start the slideshow tool with `.\.venv\Scripts\python.exe Vi-iLoop.py` or the video looper with `.\.venv\Scripts\python.exe Vi-VLoop.py`.
-
-## Vi-iLoop · Slideshows
-
-Set the time per slide and the total duration. Six photos at five seconds each will play twice in a one-minute video.
-
-- Move images up or down, or reverse the entire sequence.
-- Choose 16:9, 9:16, 1:1, 4:3, 21:9, or the original aspect ratio.
-- Transparent PNGs are composited over the background before conversion to JPEG for encoding.
-- Fit the entire image with black bars to keep text near the edges visible. Choose a centered crop to fill the frame.
-
-> [!TIP]
-> At five seconds per image, a 12-second video shows the first three slides for 5, 5, and 2 seconds. A two-second video uses only the first slide. Output runs at 24 fps.
-
-## Vi-Loop · Video loops
-
-Choose a clip, enter the target duration in seconds, and export the loop. Vi-Loop keeps the beginning and end of every pass.
-
-For a three-second source and a five-second target, matching the duration plays two full passes at 1.2× speed. Keeping the original speed produces two passes totaling six seconds. Use the latter when the original rhythm matters.
-
-## Output and limitations
-
-- At the original speed, the app copies compatible H.264 video directly when possible. It aligns repeated audio tracks and re-encodes them as AAC to reduce drift at the joins.
-- Select CPU or NVIDIA for re-encoding. Automatic mode tests NVENC before using it. To specify an FFmpeg 7.1 executable, set `VI_FFMPEG` to its full path.
-- Choose a new MP4 filename. Existing files are preserved.
-- Short, constant-frame-rate clips are recommended. The app uses the first video and audio tracks. Variable frame rates, HDR, long videos, and multichannel audio have limited test coverage.
-
-Run the synthetic tests to check frame counts and overwrite protection.
-
-~~~powershell
-.\.venv\Scripts\python.exe test_loop.py
-~~~
-
-[Tori Kira · More tools](https://link.jc-factory.net/)
-
-To build a Windows x64 EXE, install the dependencies above and run
+The ZIP contains source files. Extract it, open PowerShell in the project folder and use Python 3.11 to install the dependencies.
 
 ```powershell
-python -m pip install "pyinstaller>=6,<7" Pillow
-python build.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+
+Vi-Loop · `.\.venv\Scripts\python.exe Vi-VLoop.py`
+
+Vi-iLoop · `.\.venv\Scripts\python.exe Vi-iLoop.py`
+
+Check frame counts and overwrite protection · `.\.venv\Scripts\python.exe test_loop.py`
+
+## Build the Windows x64 EXE
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install "pyinstaller>=6,<7" Pillow
+.\.venv\Scripts\python.exe build.py
+```
+
+[Tori Kira · JC.WAAKU](https://link.jc-factory.net/)
