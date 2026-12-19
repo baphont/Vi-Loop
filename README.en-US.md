@@ -1,10 +1,14 @@
+# Vi-Loop and Vi-iLoop | Video loops and slideshows
+
+Vi-Loop calculates how many times to repeat a clip for a target duration. It can keep the original speed or adjust it to fit. Vi-iLoop turns a sequence of images into a slideshow using the display time you set. Both tools export MP4 videos.
+
 [繁體中文（台灣）](README.md) · **English (US)** · [日本語](README.ja-JP.md)
 
-# Vi-Loop｜JC.WAAKU
-
-Vi-Loop calculates how many times to repeat a clip for a target duration. Vi-iLoop turns a sequence of images into a slideshow. Both save the result as an MP4.
-
 ![Vi-Loop](docs/vi-banner.svg)
+
+## Windows x64 downloads
+
+v1.2.3　·　[Vi-Loop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.3/Vi-Loop.exe)　·　[Vi-iLoop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.3/Vi-iLoop.exe)
 
 ## Vi-Loop · Repeat a video
 

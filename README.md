@@ -1,10 +1,14 @@
+# Vi-Loop／Vi-iLoop｜影片循環與圖片轉影片
+
+Vi-Loop 會依指定片長自動計算影片的循環次數，可保留原速或調整播放速度。Vi-iLoop 會依照圖片順序和每張的停留時間，製作輪播影片。兩款都能輸出 MP4。
+
 **繁體中文（台灣）** · [English (US)](README.en-US.md) · [日本語](README.ja-JP.md)
 
-# Vi-Loop｜JC.WAAKU
-
-Vi-Loop 會依照指定的片長，自動計算影片要重播幾次。Vi-iLoop 則把圖片按順序做成輪播影片。兩款都會輸出 MP4。
-
 ![Vi-Loop 圖片轉影片與影片循環](docs/vi-banner.svg)
+
+## Windows x64 下載
+
+v1.2.3　·　[Vi-Loop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.3/Vi-Loop.exe)　·　[Vi-iLoop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.3/Vi-iLoop.exe)
 
 ## Vi-Loop｜重播影片
 

@@ -1,10 +1,14 @@
+# Vi-Loop／Vi-iLoop｜動画のループと画像の動画化
+
+Vi-Loop は指定した長さに合わせて動画の繰り返し回数を計算します。元の速度を保つことも、再生速度を調整することもできます。Vi-iLoop は画像の順番と 1 枚あたりの表示時間に合わせてスライドショーを作ります。どちらも MP4 で保存できます。
+
 [繁體中文（台灣）](README.md) · [English (US)](README.en-US.md) · **日本語**
 
-# Vi-Loop｜JC.WAAKU
-
-Vi-Loop は指定した長さに合わせて動画の繰り返し回数を自動で計算します。Vi-iLoop は画像を順番に再生するスライドショーを作ります。どちらも MP4 形式で保存できます。
-
 ![Vi-Loop](docs/vi-banner.svg)
+
+## Windows x64 版のダウンロード
+
+v1.2.3　·　[Vi-Loop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.3/Vi-Loop.exe)　·　[Vi-iLoop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.3/Vi-iLoop.exe)
 
 ## Vi-Loop｜動画を繰り返す
 
