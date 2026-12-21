@@ -16,4 +16,4 @@ if __name__ == '__main__':
                 args+=['--exclude-module','PySide6.'+mod]
             if title!='Vi-Las':args+=['--collect-all','imageio_ffmpeg']
             subprocess.run(args+[str(root/(stem+'.py'))],cwd=root,check=True)
-            pack(Path(temp)/'dist'/title,Path(os.environ.get('JC_DIST', root/'dist')),icon,title.replace(' Pro','-pro'),'1.2.3.0')
+            pack(Path(temp)/'dist'/title,Path(os.environ.get('JC_DIST', root/'dist')),icon,title.replace(' Pro','-pro'),'1.2.4.0')

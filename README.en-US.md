@@ -8,7 +8,7 @@ Vi-Loop calculates how many times to repeat a clip for a target duration. It can
 
 ## Windows x64 downloads
 
-v1.2.3　·　[Vi-Loop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.3/Vi-Loop.exe)　·　[Vi-iLoop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.3/Vi-iLoop.exe)
+v1.2.4　·　[Vi-Loop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.4/Vi-Loop.exe)　·　[Vi-iLoop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.4/Vi-iLoop.exe)
 
 ## Vi-Loop · Repeat a video
 

@@ -8,7 +8,7 @@ Vi-Loop は指定した長さに合わせて動画の繰り返し回数を計算
 
 ## Windows x64 版のダウンロード
 
-v1.2.3　·　[Vi-Loop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.3/Vi-Loop.exe)　·　[Vi-iLoop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.3/Vi-iLoop.exe)
+v1.2.4　·　[Vi-Loop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.4/Vi-Loop.exe)　·　[Vi-iLoop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.4/Vi-iLoop.exe)
 
 ## Vi-Loop｜動画を繰り返す
 

@@ -8,7 +8,7 @@ Vi-Loop 會依指定片長自動計算影片的循環次數，可保留原速或
 
 ## Windows x64 下載
 
-v1.2.3　·　[Vi-Loop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.3/Vi-Loop.exe)　·　[Vi-iLoop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.3/Vi-iLoop.exe)
+v1.2.4　·　[Vi-Loop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.4/Vi-Loop.exe)　·　[Vi-iLoop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.4/Vi-iLoop.exe)
 
 ## Vi-Loop｜重播影片
 
