@@ -1,0 +1,57 @@
+name: Publish verified Windows release v1.2.4
+on:
+  push:
+    branches: [publish-v1.2.4-fold]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'baphont/Vi-Loop' && github.actor == 'baphont'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the release SHA-256 and upload the verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: baphont/Vi-Loop
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release download v1.2.3 --pattern Vi-Loop.exe
+          echo '931bd199dd11ccca1b231cd7203d6d18177c6dcd927149b838a5bfba93249bdf  Vi-Loop.exe' | sha256sum --check -
+          gh api repos/baphont/Vi-Loop/git/blobs/e123430cd97d84cbfa96f1722ab3fe38b9947994 --jq .content | base64 -d > Vi-Loop.exe.delta.gz
+          echo '0af76a983e08fe3d666aacdba6f5ed056d8b8315071248752bde16c04c051c91  Vi-Loop.exe.delta.gz' | sha256sum --check -
+          gzip -dc Vi-Loop.exe.delta.gz | git apply --no-index --binary -p2
+          echo '4e97070f03f105c1602407a7b9fb00ae8ba79d3adcf060301205621778e999cd  Vi-Loop.exe' | sha256sum --check -
+          gh release download v1.2.3 --pattern Vi-iLoop.exe
+          echo '982be547444faa1c17aa620436f1eda0a07a23025c537b3f4af7512e72bc160d  Vi-iLoop.exe' | sha256sum --check -
+          gh api repos/baphont/Vi-Loop/git/blobs/533429c3a542951a19828043569f0adff26d714d --jq .content | base64 -d > Vi-iLoop.exe.delta.gz
+          echo '6dc7ab196fc5faf1712a6e5cab19b2252edf3f0c1af981bb8badb38b83f34033  Vi-iLoop.exe.delta.gz' | sha256sum --check -
+          gzip -dc Vi-iLoop.exe.delta.gz | git apply --no-index --binary -p2
+          echo '89131d3191b505e511cde37f66b34d8c5b5443d2dc92a6c6a25f9a5c3e845243  Vi-iLoop.exe' | sha256sum --check -
+          cat > notes.md <<'ENDNOTES'
+          Vi-Loop 會依指定片長自動計算影片的循環次數，可保留原速或調整播放速度。Vi-iLoop 會依照圖片順序和每張的停留時間，製作輪播影片。兩款都能輸出 MP4。
+          
+          ### 用影片做循環背景
+          
+          讓一段短片重複播放，配合整首音樂的長度。保留原速時會播完整圈，成品可能比指定時間稍長或稍短。
+          
+          **[下載 Vi-Loop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.4/Vi-Loop.exe)**
+          
+          ### 把照片做成輪播影片
+          
+          可以調整照片順序、每張停留多久、畫面比例和總片長，適合製作商品展示或照片輪播。
+          
+          **[下載 Vi-iLoop.exe](https://github.com/baphont/Vi-Loop/releases/download/v1.2.4/Vi-iLoop.exe)**
+          
+          ---
+          
+          適用於 Windows 64 位元，下載後直接開啟，免安裝。首次啟動或更新後第一次開啟時，需要稍等程式解壓。
+          
+          [使用說明與畫面預覽](https://github.com/baphont/Vi-Loop/blob/v1.2.4/README.md) · [原始碼](https://github.com/baphont/Vi-Loop/archive/refs/tags/v1.2.4.zip)
+          
+          本版更新內建的 [WAAKU Fold 0.225](https://github.com/baphont/WAAKU-Fold/releases/tag/v0.225) 字型，調整 S、5 和全形 Ｓ、５ 的筆畫，字寬和軟體功能不變。
+          
+          執行檔尚未簽署，可在下方 Assets 核對 SHA-256。
+          ENDNOTES
+          gh release create v1.2.4 Vi-Loop.exe Vi-iLoop.exe --target 87edf1b412762a6b9e3cbc3b83f070db7a48ae6b --title 'Vi-Loop 1.2.4｜影片循環與圖片轉影片' --notes-file notes.md
